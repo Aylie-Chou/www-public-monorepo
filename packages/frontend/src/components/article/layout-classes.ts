@@ -38,6 +38,7 @@ export const articleLayout = {
     '[&>*]:col-span-full [&>*]:min-w-0 tablet:[&>*]:col-[2/span_10] tablet:[&>*]:max-w-[624px] tablet:[&>*]:px-8 desktop:[&>*]:col-[1/span_6]',
     '[&>:is(h2,h3,h4)]:pt-5 [&>:is(h2,h3,h4)]:font-bold [&>:is(h2,h3,h4)]:leading-[1.25]',
     '[&_h2]:text-2xl [&_h3]:text-[22px] [&_h4]:text-[22px] desktop:[&_h2]:text-[32px] desktop:[&_h3]:text-[28px]',
+    '[&_h2[id]]:scroll-mt-24',
     listsAndLinks,
     '[&_:is(h2,h3,h4,strong)]:text-[var(--article-emphasis)] [&_hr]:border-[var(--article-divider)]',
     '[&_:is(blockquote,.article-quote)]:text-[var(--article-quote)] [&_.article-quote_figcaption]:text-[var(--article-quote)]',

@@ -32,6 +32,8 @@ const normal = {
   'tag-hover': '#9f7544',
   'toolbar-icon': '#808080',
   'social-surface': '#ffffff',
+  'toc-panel': '#ffffff',
+  'toc-tab-label': '#808080',
   'icon-filter': 'none',
 }
 const photography: typeof normal = {
@@ -53,6 +55,8 @@ const photography: typeof normal = {
   'tag-hover': '#ffffff',
   'toolbar-icon': '#f1f1f1',
   'social-surface': '#24364b',
+  'toc-panel': '#24364b',
+  'toc-tab-label': '#cdcdcd',
   'icon-filter': 'brightness(0) invert(0.945)',
 }
 

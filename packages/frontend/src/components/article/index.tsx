@@ -12,6 +12,8 @@ import RelatedArticles from './related-articles'
 import SupportBox from './support-box'
 import Copyright from './copyright'
 import SidebarMetadata from './sidebar-metadata'
+import TableOfContents from './table-of-contents'
+import { articleHeadings } from './lexical/headings'
 import { articleLayout as styles } from './layout-classes'
 
 function ArticleDivider({ className }: { className?: string }) {
@@ -33,6 +35,7 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
     ? `${INTERNAL_ROUTES.topics}/${encodeURIComponent(topic.slug)}`
     : undefined
   const hasBrief = contentNodes(article.brief).length > 0
+  const headings = articleHeadings(contentNodes(article.content))
 
   return (
     <article
@@ -42,6 +45,9 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
       className={styles.page}
     >
       <SiteArticleTheme theme={theme} />
+      {headings.length > 0 && (
+        <TableOfContents headings={headings} theme={theme} />
+      )}
       <Hero article={article} />
       <div className={clsx(rwdGridContainerClass, styles.body)}>
         <div className={styles.sidebar}>
@@ -69,8 +75,8 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
               <ArticleDivider className={styles.divider} />
             </>
           )}
-          <div className={styles.prose}>
-            <Lexical value={article.content} />
+          <div className={styles.prose} id="article-content">
+            <Lexical value={article.content} headingAnchors />
           </div>
           <aside className={styles.metadataBottom} aria-label="文末文章資訊">
             <SidebarMetadata article={article} />

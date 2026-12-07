@@ -1,6 +1,7 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { articleMediaUrl, safeContentUrl } from './data'
 import { ArticleSlideshow } from './slideshow'
+import { articleHeadingId } from './headings'
 
 type Node = {
   type: string
@@ -60,8 +61,8 @@ function renderText(node: Node): ReactNode {
   return <span style={style}>{text}</span>
 }
 
-function renderNode(node: Node): ReactNode {
-  const children = renderNodes(node.children ?? [])
+function renderNode(node: Node, path: string, headingAnchors: boolean): ReactNode {
+  const children = renderNodes(node.children ?? [], headingAnchors, path)
   const align = typeof node.format === 'string' && ['left', 'right', 'center', 'justify'].includes(node.format)
     ? { textAlign: node.format as CSSProperties['textAlign'] } : undefined
   switch (node.type) {
@@ -72,7 +73,8 @@ function renderNode(node: Node): ReactNode {
     case 'paragraph': return <div className="article-paragraph whitespace-pre-wrap" style={align}>{children}</div>
     case 'heading': {
       const Heading = node.tag === 'h3' ? 'h3' : node.tag === 'h4' ? 'h4' : 'h2'
-      return <Heading style={align}>{children}</Heading>
+      const id = headingAnchors && node.tag === 'h2' ? articleHeadingId(path) : undefined
+      return <Heading id={id} tabIndex={id ? -1 : undefined} style={align}>{children}</Heading>
     }
     case 'list': return node.tag === 'ol' ? <ol start={node.start}>{children}</ol> : <ul>{children}</ul>
     case 'listitem': return <li value={node.value}>{children}</li>
@@ -110,14 +112,14 @@ function renderNode(node: Node): ReactNode {
   }
 }
 
-function renderNodes(nodes: Node[]): ReactNode {
+function renderNodes(nodes: Node[], headingAnchors = false, parent = ''): ReactNode {
   return nodes.map((node, index) => (
     // Serialized nodes have no stable IDs; document order is immutable here.
     // biome-ignore lint/suspicious/noArrayIndexKey: static server-rendered document
-    <Fragment key={index}>{renderNode(node)}</Fragment>
+    <Fragment key={index}>{renderNode(node, parent ? `${parent}-${index}` : String(index), headingAnchors)}</Fragment>
   ))
 }
 
-export default function RichText({ value }: { value: unknown }) {
-  return renderNodes(contentNodes(value))
+export default function RichText({ value, headingAnchors = false }: { value: unknown; headingAnchors?: boolean }) {
+  return renderNodes(contentNodes(value), headingAnchors)
 }
