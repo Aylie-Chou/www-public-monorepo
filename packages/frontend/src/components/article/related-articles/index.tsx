@@ -24,6 +24,8 @@ export default function RelatedArticles({
   const titleId = useId()
   const listId = useId()
 
+  if (posts.length === 0) return null
+
   return (
     <section
       id="related-articles"
@@ -48,26 +50,20 @@ export default function RelatedArticles({
         </h2>
       </div>
       <div className="col-span-4 tablet:col-span-10 tablet:col-start-2 desktop:col-span-9 desktop:col-start-4 desktop:row-start-1">
-        {posts.length ? (
-          <ul
-            id={listId}
-            className="grid grid-cols-1 gap-6 desktop:grid-cols-3 desktop:gap-8"
-          >
-            {posts.slice(0, take).map((post) => (
-              <li key={post.id} className="min-w-0">
-                <RelatedArticleCard post={post} />
-                <div
-                  aria-hidden="true"
-                  className="mt-6 h-px w-full bg-[var(--article-divider)] desktop:hidden"
-                />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="font-default text-base leading-normal">
-            目前沒有相關文章。
-          </p>
-        )}
+        <ul
+          id={listId}
+          className="grid grid-cols-1 gap-6 desktop:grid-cols-3 desktop:gap-8"
+        >
+          {posts.slice(0, take).map((post) => (
+            <li key={post.id} className="min-w-0">
+              <RelatedArticleCard post={post} />
+              <div
+                aria-hidden="true"
+                className="mt-6 h-px w-full bg-[var(--article-divider)] desktop:hidden"
+              />
+            </li>
+          ))}
+        </ul>
       </div>
       {take < posts.length && (
         <div className="col-span-4 flex justify-center tablet:col-span-10 tablet:col-start-2 desktop:col-span-9 desktop:col-start-4 desktop:row-start-2">

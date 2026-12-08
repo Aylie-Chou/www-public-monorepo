@@ -6,7 +6,8 @@ import { rwdGridContainerClass } from '@/styles/layout'
 import { ARTICLE_RELATED_POST_ANCHOR_ID } from '@/constants/anchor'
 import { INTERNAL_ROUTES } from '@/constants/routes'
 import Lexical, { contentNodes } from './lexical/rich-text'
-import ArticleToolbar from './toolbar'
+import ArticleToolbar from './toolbar/aside-toolbar'
+import TabBar from './toolbar/tab-bar'
 import Hero from './hero'
 import RelatedArticles from './related-articles'
 import SupportBox from './support-box'
@@ -95,7 +96,12 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
         <ArticleDivider className={styles.endDivider} />
       </div>
       <RelatedArticles posts={article.relatedPosts} theme={theme} />
-      <ArticleToolbar title={article.title} topic={topicHref} mobile />
+      <TabBar
+        title={article.title}
+        topic={topicHref}
+        hasRelatedArticles={article.relatedPosts.length > 0}
+        theme={theme}
+      />
     </article>
   )
 }
