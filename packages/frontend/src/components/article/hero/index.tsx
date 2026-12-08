@@ -32,7 +32,14 @@ export default function Hero({ article, className }: HeroProps) {
     : Boolean(image)
 
   const heading = (
-    <div className="col-span-4 flex min-w-0 max-w-[624px] flex-col items-start gap-4 tablet:col-span-10 tablet:col-start-2 desktop:col-span-8 desktop:col-start-3 hd:col-span-6 hd:col-start-4">
+    <div
+      className={clsx(
+        'col-span-4 flex min-w-0 flex-col items-start gap-4 tablet:col-span-10 tablet:col-start-2',
+        isEmbedded
+          ? 'w-full desktop:col-span-12 desktop:col-start-1 desktop:max-w-[654px] hd:max-w-[920px]'
+          : 'max-w-[624px] desktop:col-span-8 desktop:col-start-3 hd:col-span-6 hd:col-start-4'
+      )}
+    >
       {topic && (
         <Link
           href={`${INTERNAL_ROUTES.topics}/${encodeURIComponent(topic.slug)}`}
@@ -41,7 +48,14 @@ export default function Hero({ article, className }: HeroProps) {
           <P2 text={topic.title} className="break-words" />
         </Link>
       )}
-      <div className="flex w-full flex-col gap-3 break-words text-[var(--article-emphasis)]">
+      <div
+        className={clsx(
+          'flex w-full flex-col gap-3 break-words',
+          isEmbedded
+            ? 'text-[var(--article-primary)]'
+            : 'text-[var(--article-emphasis)]'
+        )}
+      >
         {article.subtitle && (
           <p className="font-default text-[18px] font-bold leading-normal desktop:text-[22px]">
             {article.subtitle}
@@ -49,13 +63,29 @@ export default function Hero({ article, className }: HeroProps) {
         )}
         <H1 text={article.title} type={H1.Type.article} className="w-full" />
       </div>
-      {isEmbedded && hasMedia && article.heroCaption && (
-        <p className="w-full break-words font-default text-sm leading-normal text-[var(--article-secondary)] desktop:text-base">
-          {article.heroCaption}
-        </p>
-      )}
     </div>
   )
+
+  if (isEmbedded) {
+    return (
+      <header
+        className={clsx(
+          'flex w-full flex-col gap-12 desktop:gap-14 desktop:border-b desktop:border-[var(--article-divider)] desktop:pb-14 hd:gap-16',
+          !hasMedia && 'pt-12 desktop:pt-14 hd:pt-16',
+          className
+        )}
+      >
+        {hasMedia && (
+          <div className="w-full [&_.article-embed]:aspect-[375/812] [&_.article-embed]:bg-[var(--article-placeholder)] tablet:[&_.article-embed]:aspect-[3/4] desktop:[&_.article-embed]:aspect-[4/3] hd:[&_.article-embed]:aspect-[8/5] [&_.article-embed>iframe]:block [&_.article-embed>iframe]:h-full [&_.article-embed>iframe]:w-full [&_.article-embed>iframe]:border-0 [&_figcaption]:hidden">
+            <Lexical value={article.heroEmbedded} />
+          </div>
+        )}
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-4 gap-x-6 px-6 tablet:grid-cols-12 tablet:px-8 desktop:gap-x-8 desktop:px-12 hd:px-20">
+          {heading}
+        </div>
+      </header>
+    )
+  }
 
   return (
     <header
@@ -66,32 +96,25 @@ export default function Hero({ article, className }: HeroProps) {
         className
       )}
     >
-      {!isEmbedded && heading}
+      {heading}
       {hasMedia && (
         <figure className="col-span-4 flex min-w-0 flex-col gap-4 tablet:col-span-12 desktop:col-span-10 desktop:col-start-2">
           <div className="-mx-6 tablet:mx-0">
-            {isEmbedded ? (
-              <div className="w-full [&_.article-embed>iframe]:aspect-[3/2] [&_.article-embed>iframe]:h-auto [&_.article-embed>iframe]:w-full [&_.article-embed>iframe]:border-0">
-                <Lexical value={article.heroEmbedded} />
-              </div>
-            ) : (
-              image && (
-                <HeroImage
-                  key={image}
-                  src={image}
-                  alt={article.heroImage?.name || article.title}
-                />
-              )
+            {image && (
+              <HeroImage
+                key={image}
+                src={image}
+                alt={article.heroImage?.name || article.title}
+              />
             )}
           </div>
-          {!isEmbedded && article.heroCaption && (
+          {article.heroCaption && (
             <figcaption className="break-words font-default text-sm leading-normal text-[var(--article-secondary)] tablet:px-4 desktop:text-base">
               {article.heroCaption}
             </figcaption>
           )}
         </figure>
       )}
-      {isEmbedded && heading}
     </header>
   )
 }
