@@ -1,16 +1,24 @@
 'use client'
 
 import clsx from 'clsx'
+import Link from 'next/link'
 import {
   ArticleToolIcon,
+  ArticleToolHoverLabel,
   ArticleTextSizeButton,
   articleToolFocusClass,
-} from './control-item'
+} from '@/components/article/toolbar/control-item'
 
 const socialServices = ['facebook', 'twitter', 'line'] as const
 type SocialService = (typeof socialServices)[number]
 
-export default function ArticleToolbar({ title }: { title: string }) {
+export default function ArticleToolbar({
+  title,
+  topic,
+}: {
+  title: string
+  topic?: string
+}) {
   function shareTo(service: SocialService) {
     const url = encodeURIComponent(window.location.href)
     const endpoints: Record<string, string> = {
@@ -24,17 +32,35 @@ export default function ArticleToolbar({ title }: { title: string }) {
     <nav
       className={clsx(
         articleToolFocusClass,
-        'article-tools hidden flex-col items-start gap-4 desktop:flex [&_button]:flex [&_button]:size-[30px] [&_button]:items-center [&_button]:justify-center [&_button]:cursor-pointer'
+        'article-tools hidden flex-col items-start gap-4 desktop:flex [&_:is(button,a)]:relative [&_:is(button,a)]:flex [&_:is(button,a)]:size-[30px] [&_:is(button,a)]:items-center [&_:is(button,a)]:justify-center [&_:is(button,a)]:cursor-pointer',
+        '[&_:is(button,a):hover]:text-[var(--article-aside-toolbar-hover)] [&_:is(button,a):focus-visible]:text-[var(--article-aside-toolbar-hover)] [&_:is(button,a):hover]:[--article-toolbar-icon:var(--article-aside-toolbar-hover)] [&_:is(button,a):focus-visible]:[--article-toolbar-icon:var(--article-aside-toolbar-hover)]'
       )}
       aria-label="文章工具"
     >
-      <ArticleTextSizeButton />
+      {topic && (
+        <Link href={topic} aria-label="回到專題">
+          <ArticleToolIcon name="topic" />
+          <ArticleToolHoverLabel>回到專題</ArticleToolHoverLabel>
+        </Link>
+      )}
+      {/* Matches the tab bar until member bookmark integration is available. */}
+      <button
+        type="button"
+        aria-label="收藏"
+        disabled
+        className="disabled:cursor-default!"
+      >
+        <ArticleToolIcon name="bookmark" />
+        <ArticleToolHoverLabel>收藏</ArticleToolHoverLabel>
+      </button>
+      <ArticleTextSizeButton showHoverLabel />
       <button
         type="button"
         aria-label="列印文章"
         onClick={() => window.print()}
       >
         <ArticleToolIcon name="printer" />
+        <ArticleToolHoverLabel>列印文章</ArticleToolHoverLabel>
       </button>
       {socialServices.map((service) => (
         <button

@@ -39,7 +39,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="tracking-[0.4px] leading-[1.4] antialiased">
+      <body className="tracking-[0.4px] leading-[1.4] antialiased selection:bg-supportive-heavy selection:text-gray-white">
         <Header />
         <MainContent>{children}</MainContent>
         <Footer />

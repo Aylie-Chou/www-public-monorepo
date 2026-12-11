@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
-import { articleMediaUrl, safeContentUrl } from './data'
-import { ArticleSlideshow } from './slideshow'
-import { articleHeadingId } from './headings'
+import { articleMediaUrl, safeContentUrl } from '@/components/article/lexical/data'
+import { ArticleSlideshow } from '@/components/article/lexical/slideshow'
+import { articleHeadingId } from '@/components/article/lexical/headings'
 
 type Node = {
   type: string

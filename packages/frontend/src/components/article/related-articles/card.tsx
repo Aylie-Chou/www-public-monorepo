@@ -5,7 +5,7 @@ import ImageWithSkeleton from '@/components/image-with-skeleton'
 import { INTERNAL_ROUTES } from '@/constants/routes'
 import { Style } from '@/enums/article'
 import type { RelatedArticle } from '@/types/article-detail'
-import { articleDate, articleImageUrl } from '../lexical/data'
+import { articleDate, articleImageUrl } from '@/components/article/lexical/data'
 
 type RelatedArticleCardProps = {
   post: RelatedArticle

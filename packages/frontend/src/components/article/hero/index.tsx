@@ -5,9 +5,9 @@ import { P2 } from '@twreporter/react-typescript-components/lib/text/paragraph'
 import { INTERNAL_ROUTES } from '@/constants/routes'
 import { Style } from '@/enums/article'
 import type { ArticleDetail } from '@/types/article-detail'
-import { articleImageUrl } from '../lexical/data'
-import Lexical, { contentNodes } from '../lexical/rich-text'
-import HeroImage from './image'
+import { articleImageUrl } from '@/components/article/lexical/data'
+import Lexical, { contentNodes } from '@/components/article/lexical/rich-text'
+import HeroImage from '@/components/article/hero/image'
 
 type HeroProps = {
   article: Pick<
@@ -37,25 +37,23 @@ export default function Hero({ article, className }: HeroProps) {
         'col-span-4 flex min-w-0 flex-col items-start gap-4 tablet:col-span-10 tablet:col-start-2',
         isEmbedded
           ? 'w-full desktop:col-span-12 desktop:col-start-1 desktop:max-w-[654px] hd:max-w-[920px]'
-          : 'max-w-[624px] desktop:col-span-8 desktop:col-start-3 hd:col-span-6 hd:col-start-4'
+          : 'max-w-[624px] tablet:max-desktop:w-full tablet:max-desktop:justify-self-center desktop:col-span-8 desktop:col-start-3 hd:col-span-6 hd:col-start-4'
       )}
     >
       {topic && (
         <Link
           href={`${INTERNAL_ROUTES.topics}/${encodeURIComponent(topic.slug)}`}
-          className="max-w-full border border-[var(--article-link)] p-2.5 text-[var(--article-link)] hover:bg-[var(--article-link)] hover:text-gray-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--article-link)]"
+          className={clsx(
+            'max-w-full border border-[var(--article-link)] p-2.5 text-[var(--article-link)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--article-link)]',
+            article.style === Style.PHOTOGRAPHY
+              ? 'hover:border-supportive-pastel hover:text-supportive-pastel'
+              : 'hover:border-supportive-dark hover:text-supportive-dark'
+          )}
         >
           <P2 text={topic.title} className="break-words" />
         </Link>
       )}
-      <div
-        className={clsx(
-          'flex w-full flex-col gap-3 break-words',
-          isEmbedded
-            ? 'text-[var(--article-primary)]'
-            : 'text-[var(--article-emphasis)]'
-        )}
-      >
+      <div className="flex w-full flex-col gap-3 break-words text-[var(--article-primary)]">
         {article.subtitle && (
           <p className="font-default text-[18px] font-bold leading-normal desktop:text-[22px]">
             {article.subtitle}
@@ -90,31 +88,37 @@ export default function Hero({ article, className }: HeroProps) {
   return (
     <header
       className={clsx(
-        'mx-auto grid w-full max-w-[1440px] grid-cols-4 items-start gap-x-6 gap-y-8 px-6 pt-12',
-        'tablet:grid-cols-12 tablet:gap-y-10 tablet:px-8',
-        'desktop:gap-x-8 desktop:border-b desktop:border-[var(--article-divider)] desktop:px-12 desktop:py-14 hd:px-20 hd:pt-16',
+        'w-full desktop:border-b desktop:border-[var(--article-divider)]',
         className
       )}
     >
-      {heading}
-      {hasMedia && (
-        <figure className="col-span-4 flex min-w-0 flex-col gap-4 tablet:col-span-12 desktop:col-span-10 desktop:col-start-2">
-          <div className="-mx-6 tablet:mx-0">
-            {image && (
-              <HeroImage
-                key={image}
-                src={image}
-                alt={article.heroImage?.name || article.title}
-              />
+      <div
+        className={clsx(
+          'mx-auto grid w-full max-w-[1440px] grid-cols-4 items-start gap-x-6 gap-y-8 px-6 pt-12',
+          'tablet:grid-cols-12 tablet:gap-y-10 tablet:px-8',
+          'desktop:gap-x-8 desktop:px-12 desktop:py-14 hd:px-20 hd:pt-16'
+        )}
+      >
+        {heading}
+        {hasMedia && (
+          <figure className="col-span-4 flex min-w-0 flex-col gap-4 tablet:col-span-12 desktop:col-span-10 desktop:col-start-2">
+            <div className="-mx-6 tablet:mx-0">
+              {image && (
+                <HeroImage
+                  key={image}
+                  src={image}
+                  alt={article.heroImage?.name || article.title}
+                />
+              )}
+            </div>
+            {article.heroCaption && (
+              <figcaption className="break-words font-default text-sm leading-normal text-[var(--article-secondary)] tablet:px-4 desktop:text-base">
+                {article.heroCaption}
+              </figcaption>
             )}
-          </div>
-          {article.heroCaption && (
-            <figcaption className="break-words font-default text-sm leading-normal text-[var(--article-secondary)] tablet:px-4 desktop:text-base">
-              {article.heroCaption}
-            </figcaption>
-          )}
-        </figure>
-      )}
+          </figure>
+        )}
+      </div>
     </header>
   )
 }

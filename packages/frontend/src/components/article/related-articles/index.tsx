@@ -4,8 +4,8 @@ import { useId, useState } from 'react'
 import clsx from 'clsx'
 import { PillButton } from '@twreporter/react-typescript-components/lib/button'
 import type { RelatedArticle } from '@/types/article-detail'
-import RelatedArticleCard from './card'
-import type { ArticleTheme } from '../theme'
+import RelatedArticleCard from '@/components/article/related-articles/card'
+import type { ArticleTheme } from '@/components/article/theme'
 
 const PAGE_SIZE = 6
 

@@ -1,21 +1,21 @@
 import clsx from 'clsx'
 import { SiteArticleTheme } from '@/contexts/article-theme'
-import { getArticleTheme, getArticleThemeStyle } from './theme'
+import { getArticleTheme, getArticleThemeStyle } from '@/components/article/theme'
 import type { ArticleDetail } from '@/types/article-detail'
 import { rwdGridContainerClass } from '@/styles/layout'
 import { ARTICLE_RELATED_POST_ANCHOR_ID } from '@/constants/anchor'
 import { INTERNAL_ROUTES } from '@/constants/routes'
-import Lexical, { contentNodes } from './lexical/rich-text'
-import ArticleToolbar from './toolbar/aside-toolbar'
-import TabBar from './toolbar/tab-bar'
-import Hero from './hero'
-import RelatedArticles from './related-articles'
-import SupportBox from './support-box'
-import Copyright from './copyright'
-import SidebarMetadata from './sidebar-metadata'
-import TableOfContents from './table-of-contents'
-import { articleHeadings } from './lexical/headings'
-import { articleLayout as styles } from './layout-classes'
+import Lexical, { contentNodes } from '@/components/article/lexical/rich-text'
+import ArticleToolbar from '@/components/article/toolbar/aside-toolbar'
+import TabBar from '@/components/article/toolbar/tab-bar'
+import Hero from '@/components/article/hero'
+import RelatedArticles from '@/components/article/related-articles'
+import SupportBox from '@/components/article/support-box'
+import Copyright from '@/components/article/copyright'
+import SidebarMetadata from '@/components/article/sidebar-metadata'
+import TableOfContents from '@/components/article/table-of-contents'
+import { articleHeadings } from '@/components/article/lexical/headings'
+import { articleLayout as styles } from '@/components/article/layout-classes'
 
 function ArticleDivider({ className }: { className?: string }) {
   return (
@@ -55,9 +55,16 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
           <aside className={styles.sidebarGroup} aria-label="文章資訊">
             <SidebarMetadata article={article} />
           </aside>
-          <div className={styles.toolbarTrack}>
+          <div
+            className={clsx(
+              styles.toolbarTrack,
+              topicHref
+                ? '[--article-toolbar-height:306px]'
+                : '[--article-toolbar-height:260px]'
+            )}
+          >
             <div className={styles.stickyToolbar}>
-              <ArticleToolbar title={article.title} />
+              <ArticleToolbar title={article.title} topic={topicHref} />
             </div>
           </div>
           <aside className={styles.sidebarGroup} aria-label="文末文章資訊">

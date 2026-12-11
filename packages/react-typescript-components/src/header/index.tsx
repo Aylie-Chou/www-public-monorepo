@@ -5,6 +5,7 @@ import clsx from 'clsx'
 import { THEME, type Theme } from '../constants/theme'
 import type { ReleaseBranch } from '../constants/release-branch'
 import { ZIndex } from './constants/z-index'
+import { INTERNAL_LINKS } from '../constants/internal-links'
 // components
 import DesktopAndAbove from './components/desktop-and-above'
 import TabletAndBelow from './components/tablet-and-below'
@@ -196,7 +197,7 @@ const Header: FC<HeaderProps> = ({
         >
           <HamburgerMenu />
         </div>
-        <TabBar />
+        {!pathname.startsWith(`${INTERNAL_LINKS.article}/`) && <TabBar />}
       </HamburgerContext>
     </HeaderContext>
   )

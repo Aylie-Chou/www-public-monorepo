@@ -1,7 +1,7 @@
 'use client'
 
 import { P1 } from '@twreporter/react-typescript-components/lib/text/paragraph'
-import { articleDate } from './lexical/data'
+import { articleDate } from '@/components/article/lexical/data'
 
 type LicenseProps = {
   license?: string

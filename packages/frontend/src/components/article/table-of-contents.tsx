@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import type { ArticleHeading } from './lexical/headings'
-import type { ArticleTheme } from './theme'
+import type { ArticleHeading } from '@/components/article/lexical/headings'
+import type { ArticleTheme } from '@/components/article/theme'
 import clsx from 'clsx'
 
 export default function TableOfContents({

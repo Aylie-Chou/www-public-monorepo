@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { P2 } from '@twreporter/react-typescript-components/lib/text/paragraph'
 import { INTERNAL_ROUTES } from '@/constants/routes'
 import type { ArticleCredit, ArticleDetail } from '@/types/article-detail'
-import { articleDate } from '../lexical/data'
-import styles from './sidebar-metadata.module.css'
+import { articleDate } from '@/components/article/lexical/data'
+import styles from '@/components/article/sidebar-metadata/sidebar-metadata.module.css'
 
 type SidebarMetadataProps = {
   article: Pick<
@@ -16,7 +16,7 @@ type SidebarMetadataProps = {
 
 const EDITORIAL_ROLES = new Set(['核稿', '責任編輯'])
 const linkClass =
-  'rounded-sm hover:text-[var(--article-tag-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--article-link)]'
+  'rounded-sm hover:text-[var(--article-metadata-link-hover-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--article-link)]'
 
 function MetadataDivider({
   position,
@@ -46,7 +46,10 @@ export default function SidebarMetadata({
     return author?.slug && credit.type === 'link' ? (
       <Link
         href={`${INTERNAL_ROUTES.author}/${encodeURIComponent(author.slug)}`}
-        className={clsx(linkClass, 'underline decoration-[0.05em]')}
+        className={clsx(
+          linkClass,
+          'underline decoration-[0.05em] underline-offset-[0.3em]'
+        )}
       >
         {credit.name}
       </Link>
@@ -151,7 +154,7 @@ export default function SidebarMetadata({
               <Link
                 key={slug}
                 href={`${INTERNAL_ROUTES.tag}/${encodeURIComponent(slug)}`}
-                className="max-w-full rounded-full border border-[var(--article-tertiary)] px-2.5 py-[5px] text-[var(--article-tertiary)] hover:border-[var(--article-tag-hover)] hover:text-[var(--article-tag-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--article-link)]"
+                className="max-w-full rounded-full border border-[var(--article-tertiary)] px-2.5 py-[5px] text-[var(--article-tertiary)] hover:border-[var(--article-metadata-tag-hover-border)] hover:bg-[var(--article-metadata-tag-hover-background)] hover:text-[var(--article-metadata-tag-hover-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--article-link)]"
               >
                 <P2 text={`#${name}`} className="break-words" />
               </Link>
