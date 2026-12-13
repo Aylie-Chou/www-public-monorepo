@@ -16,7 +16,7 @@ type SidebarMetadataProps = {
 
 const EDITORIAL_ROLES = new Set(['核稿', '責任編輯'])
 const linkClass =
-  'rounded-sm hover:text-[var(--article-metadata-link-hover-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--article-link)]'
+  'rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--article-link)]'
 
 function MetadataDivider({
   position,

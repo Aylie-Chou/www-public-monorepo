@@ -9,7 +9,10 @@ import {
   ArticleTextSizeButton,
   articleToolFocusClass,
 } from '@/components/article/toolbar/control-item'
-import { getArticleThemeStyle, type ArticleTheme } from '@/components/article/theme'
+import {
+  getArticleThemeStyle,
+  type ArticleTheme,
+} from '@/components/article/theme'
 import { useTabBarScroll } from '@/components/article/toolbar/tab-bar/use-tab-bar-scroll'
 import ShareBy from '@/components/article/toolbar/tab-bar/share-by'
 

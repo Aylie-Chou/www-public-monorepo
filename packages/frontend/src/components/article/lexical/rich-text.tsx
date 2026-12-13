@@ -69,7 +69,7 @@ function renderNode(node: Node, path: string, headingAnchors: boolean): ReactNod
     case 'text': return renderText(node)
     case 'linebreak': return <br />
     case 'tab': return '\t'
-    // Annotation nodes are block-level details within Lexical paragraphs.
+    // Expanded annotation panels need a block-capable paragraph container.
     case 'paragraph': return <div className="article-paragraph whitespace-pre-wrap" style={align}>{children}</div>
     case 'heading': {
       const Heading = node.tag === 'h3' ? 'h3' : node.tag === 'h4' ? 'h4' : 'h2'
@@ -83,9 +83,16 @@ function renderNode(node: Node, path: string, headingAnchors: boolean): ReactNod
       const href = safeContentUrl(node.url)
       return href ? <a href={href} target={node.target === '_blank' ? '_blank' : undefined} rel="noopener noreferrer">{children}</a> : children
     }
-    case 'annotation': return <details className="article-annotation">{children}</details>
-    case 'annotated-text': return <summary>{node.text}</summary>
-    case 'annotation-content': return <div className="article-annotation-content">{children}</div>
+    // Closed details must be inline-block: their hidden content wrapper can
+    // otherwise break the line. Open details let the panel span the paragraph.
+    case 'annotation': return <details className="article-annotation inline-block open:inline [&[open]>summary>.article-annotation-icon]:rotate-180">{children}</details>
+    case 'annotated-text': return (
+      <summary className="inline-flex cursor-pointer list-none items-center gap-[5px] whitespace-nowrap pr-[5px] align-baseline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--article-gold)] [&::-webkit-details-marker]:hidden">
+        {node.text}
+        <span aria-hidden="true" className="article-annotation-icon relative size-[var(--article-annotation-icon-size,16px)] shrink-0 before:absolute before:inset-[2px] before:rounded-full before:border before:border-current before:content-[''] after:absolute after:top-[45%] after:left-1/2 after:size-[30%] after:-translate-x-1/2 after:-translate-y-1/2 after:rotate-45 after:border-r after:border-b after:border-current after:content-['']" />
+      </summary>
+    )
+    case 'annotation-content': return <div className="article-annotation-content my-2 w-full border border-t-2 border-[var(--article-box-border)] border-t-[var(--article-gold)] bg-[var(--article-box-surface)] p-3 text-justify font-default text-base font-normal leading-[2.1] tracking-[0.006em] whitespace-normal text-[var(--article-box-text)] [--article-annotation-icon-size:14px] [&>*+*]:mt-[34px]">{children}</div>
     case 'www-quote': return <figure className={`article-quote ${node.layout === 'blockquote' ? 'blockquote' : ''}`}>{children}</figure>
     case 'www-quote-content': return <blockquote>{children}</blockquote>
     case 'www-quote-by': return <figcaption>{node.quoteBy}</figcaption>

@@ -35,7 +35,7 @@ export const articleLayout = {
     readingColumn,
     'flex flex-col gap-5 font-title text-xl font-bold leading-[1.7] text-justify text-[var(--article-secondary)] [overflow-wrap:anywhere] tablet:px-8',
     richTextStyles,
-    '[&_.article-annotation-content]:bg-[var(--article-box-surface)] [&_.article-annotation-content]:text-[var(--article-box-text)] [&_.article-annotation-content]:[--article-inline-link-underline:var(--article-underline-box-text)] [&_.article-annotation-content_summary]:text-[var(--article-annotation-box)] [--article-inline-link-underline:var(--article-underline-secondary)] [&_summary]:text-[var(--article-annotation-brief)] [&_summary]:font-normal [&_summary]:no-underline'
+    '[--article-annotation-icon-size:18px] [&_.article-annotation-content]:bg-[var(--article-box-surface)] [&_.article-annotation-content]:text-[var(--article-box-text)] [&_.article-annotation-content]:[--article-inline-link-underline:var(--article-underline-box-text)] [&_.article-annotation-content_summary]:text-[var(--article-annotation-box)] [&_.article-annotation-content_summary]:font-normal [--article-inline-link-underline:var(--article-underline-secondary)] [&_summary]:text-[var(--article-annotation-brief)] [&_summary]:no-underline'
   ),
   divider: readingColumn,
   prose: clsx(
@@ -48,8 +48,8 @@ export const articleLayout = {
     richTextStyles,
     '[&_:is(h2,h3,h4)]:text-[var(--article-emphasis)] [&_hr]:border-[var(--article-divider)]',
     '[&_:is(blockquote,.article-quote)]:text-[var(--article-quote)] [&_.article-quote_figcaption]:text-[var(--article-quote)]',
-    '[&_summary]:text-[var(--article-annotation-body)] [&_summary]:font-normal [&_summary]:no-underline [&_.article-quote_summary]:text-[var(--article-annotation-quote)]',
-    '[&_:is(.article-infobox,.article-annotation-content)]:bg-[var(--article-box-surface)] [&_:is(.article-infobox,.article-annotation-content)]:text-[var(--article-box-text)] [&_:is(.article-infobox,.article-annotation-content)]:border-[var(--article-box-border)]',
+    '[&_summary]:text-[var(--article-annotation-body)] [&_summary]:font-normal [&_summary]:no-underline [&_.article-quote_summary]:text-[var(--article-annotation-quote)] [&_.article-quote.blockquote]:[--article-annotation-icon-size:18px] [&_.article-quote.blockquote]:[--article-annotation-quote:var(--article-annotation-body)] [&_.article-infobox]:[--article-annotation-icon-size:14px]',
+    '[&_:is(.article-infobox,.article-annotation-content)]:bg-[var(--article-box-surface)] [&_:is(.article-infobox,.article-annotation-content)]:text-[var(--article-box-text)] [&_.article-infobox]:border-[var(--article-box-border)]',
     '[&_:is(.article-infobox,.article-annotation-content)_:is(h2,h3,h4)]:text-[var(--article-box-strong)] [&_:is(.article-infobox,.article-annotation-content)_summary]:text-[var(--article-annotation-box)] [&_:is(.article-infobox,.article-annotation-content)]:[--article-inline-link-underline:var(--article-underline-box-text)]',
     '[&_img]:block [&_img]:max-w-full [&_iframe]:block [&_iframe]:max-w-full',
     '[&_:is(.article-image,.article-slideshow,.article-embed)]:py-5',

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { H1 } from '@twreporter/react-typescript-components/lib/text/heading'
 import { P2 } from '@twreporter/react-typescript-components/lib/text/paragraph'
 import { INTERNAL_ROUTES } from '@/constants/routes'
-import { Style } from '@/enums/article'
+import { HeroType, Theme } from '@/enums/article'
 import type { ArticleDetail } from '@/types/article-detail'
 import { articleImageUrl } from '@/components/article/lexical/data'
 import Lexical, { contentNodes } from '@/components/article/lexical/rich-text'
@@ -14,7 +14,8 @@ type HeroProps = {
     ArticleDetail,
     | 'title'
     | 'subtitle'
-    | 'style'
+    | 'theme'
+    | 'heroType'
     | 'relatedTopics'
     | 'heroImage'
     | 'heroEmbedded'
@@ -26,7 +27,7 @@ type HeroProps = {
 export default function Hero({ article, className }: HeroProps) {
   const topic = article.relatedTopics[0]
   const image = articleImageUrl(article.heroImage)
-  const isEmbedded = article.style === Style.EMBEDDED
+  const isEmbedded = article.heroType === HeroType.EMBEDDED
   const hasMedia = isEmbedded
     ? contentNodes(article.heroEmbedded).length > 0
     : Boolean(image)
@@ -45,7 +46,7 @@ export default function Hero({ article, className }: HeroProps) {
           href={`${INTERNAL_ROUTES.topics}/${encodeURIComponent(topic.slug)}`}
           className={clsx(
             'max-w-full border border-[var(--article-link)] p-2.5 text-[var(--article-link)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--article-link)]',
-            article.style === Style.PHOTOGRAPHY
+            article.theme === Theme.PHOTOGRAPHY
               ? 'hover:border-supportive-pastel hover:text-supportive-pastel'
               : 'hover:border-supportive-dark hover:text-supportive-dark'
           )}

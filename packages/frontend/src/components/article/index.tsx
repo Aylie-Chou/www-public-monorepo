@@ -1,6 +1,9 @@
 import clsx from 'clsx'
 import { SiteArticleTheme } from '@/contexts/article-theme'
-import { getArticleTheme, getArticleThemeStyle } from '@/components/article/theme'
+import {
+  getArticleTheme,
+  getArticleThemeStyle,
+} from '@/components/article/theme'
 import type { ArticleDetail } from '@/types/article-detail'
 import { rwdGridContainerClass } from '@/styles/layout'
 import { ARTICLE_RELATED_POST_ANCHOR_ID } from '@/constants/anchor'
@@ -30,7 +33,7 @@ function ArticleDivider({ className }: { className?: string }) {
 }
 
 export default function ArticlePage({ article }: { article: ArticleDetail }) {
-  const theme = getArticleTheme(article.style)
+  const theme = getArticleTheme(article.theme)
   const topic = article.relatedTopics[0]
   const topicHref = topic
     ? `${INTERNAL_ROUTES.topics}/${encodeURIComponent(topic.slug)}`
