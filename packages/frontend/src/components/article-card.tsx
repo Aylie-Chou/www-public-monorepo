@@ -8,8 +8,6 @@ import ImageWithSkeleton from '@/components/image-with-skeleton'
 // type
 import type { Tag } from '@/types/article'
 import type { Image } from '@/types/image'
-// enum
-import { Style } from '@/enums/article'
 // utils
 import { formatDate } from '@/utils/date-formatters'
 // @twreporter
@@ -92,7 +90,7 @@ type ArticleCardProps = {
   title: string
   subtitle?: string
   slug: string
-  style?: Style
+  isInteractiveRoute?: boolean
   publishedDate?: string
   image?: Image
   tags?: Tag[]
@@ -101,13 +99,13 @@ const ArticleCard: FC<ArticleCardProps> = ({
   title,
   subtitle,
   slug,
-  style,
+  isInteractiveRoute,
   publishedDate,
   image,
   tags,
 }) => {
   const path =
-    style === Style.INTERACTIVE
+    isInteractiveRoute
       ? INTERNAL_ROUTES.interactiveArticle
       : INTERNAL_ROUTES.article
   const link = `${path}/${encodeURIComponent(slug)}`

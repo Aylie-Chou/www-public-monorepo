@@ -1,5 +1,4 @@
 import type { Image } from '@/types/image'
-import type { Style } from '@/enums/article'
 
 export type Tag = {
   slug: string
@@ -11,7 +10,7 @@ export type ArticleMeta = {
   title: string
   subtitle?: string
   slug: string
-  style?: Style
+  isInteractiveRoute?: boolean
   category: string
   publishedDate?: string
   image?: Image

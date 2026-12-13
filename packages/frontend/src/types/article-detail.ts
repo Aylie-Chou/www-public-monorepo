@@ -1,4 +1,5 @@
 import type { Tag } from './article'
+import type { HeroType, Theme } from '@/enums/article'
 
 export type ArticlePhoto = {
   name?: string
@@ -16,12 +17,14 @@ export type RelatedArticle = {
   id: string
   slug: string
   title: string
-  style?: string
+  isInteractiveRoute?: boolean
   publishedDate?: string
   ogImage?: ArticlePhoto
 }
 
 export type ArticleDetail = RelatedArticle & {
+  theme?: Theme
+  heroType?: HeroType
   subtitle?: string
   createdAt?: string
   updatedDate?: string

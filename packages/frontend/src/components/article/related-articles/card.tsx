@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { H6 } from '@twreporter/react-typescript-components/lib/text/heading'
 import ImageWithSkeleton from '@/components/image-with-skeleton'
 import { INTERNAL_ROUTES } from '@/constants/routes'
-import { Style } from '@/enums/article'
 import type { RelatedArticle } from '@/types/article-detail'
 import { articleDate, articleImageUrl } from '@/components/article/lexical/data'
 
@@ -19,7 +18,7 @@ export default function RelatedArticleCard({
   const image = articleImageUrl(post.ogImage)
   const date = articleDate(post.publishedDate)
   const route =
-    post.style === Style.INTERACTIVE
+    post.isInteractiveRoute
       ? INTERNAL_ROUTES.interactiveArticle
       : INTERNAL_ROUTES.article
 
