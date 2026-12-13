@@ -1,0 +1,167 @@
+.embedded-code-editor {
+  --embedded-toolbar-bg: #fff;
+  --embedded-toolbar-text: #6b7280;
+  --embedded-border: #e1e5e9;
+  --embedded-button-border: #ddd;
+  --embedded-save-bg: #323232;
+  --embedded-save-hover-bg: #ff6369;
+  --embedded-code-bg: #3b3b3b;
+  --embedded-code-text: #fff;
+
+  &__panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 257px;
+    overflow: hidden;
+    border: 1px solid var(--embedded-border);
+    border-radius: 10px;
+    font-family: 'Noto Sans', sans-serif;
+  }
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    min-height: 50px;
+    padding: 10px 12px 10px 16px;
+    background: var(--embedded-toolbar-bg);
+    color: var(--embedded-toolbar-text);
+  }
+
+  &__title {
+    flex-shrink: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  &__status {
+    flex: 1;
+    text-align: center;
+    color: var(--embedded-save-hover-bg);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--embedded-button-border);
+      border-radius: 10px;
+      background: var(--embedded-toolbar-bg);
+      color: var(--embedded-toolbar-text);
+      font: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        background: var(--embedded-button-border);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--embedded-toolbar-text);
+        outline-offset: 2px;
+      }
+      &:disabled { cursor: default; }
+    }
+
+    .embedded-code-editor__cancel { width: 60px; }
+    .embedded-code-editor__save {
+      width: 50px;
+      &:not(:disabled) {
+        background: var(--embedded-save-bg);
+        border-color: var(--embedded-save-bg);
+        color: var(--embedded-code-text);
+        &:hover {
+          background: var(--embedded-save-hover-bg);
+          border-color: var(--embedded-save-hover-bg);
+        }
+      }
+    }
+    .embedded-code-editor__icon-button {
+      width: 34px;
+      border-color: transparent;
+      &:last-child { width: 36px; }
+      &:disabled { opacity: 0.3; }
+      i {
+        display: block;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+    }
+  }
+
+  &__expand, &__collapse { width: 14px; height: 14px; }
+  &__expand { background-image: url(../assets/icons/embedded-expand.svg); }
+  &__collapse { background-image: url(../assets/icons/embedded-collapse.svg); }
+  &__preview-icon {
+    width: 18px;
+    height: 13px;
+    background-image: url(../assets/icons/embedded-preview.svg);
+  }
+  &__edit {
+    width: 18px;
+    height: 15px;
+    background-image: url(../assets/icons/embedded-edit.svg);
+  }
+
+  &__input {
+    display: block;
+    flex: 1;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 12px 16px;
+    border: 0;
+    border-top: 1px solid var(--embedded-code-text);
+    border-radius: 0;
+    resize: none;
+    background: var(--embedded-code-bg);
+    color: var(--embedded-code-text);
+    font: 14px / 20px monospace;
+    &:focus-visible { outline: 2px solid var(--embedded-border); outline-offset: -2px; }
+  }
+
+  &__preview {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: var(--twreporter-lexical-color-bg-canvas, #08192c);
+    color: var(--twreporter-lexical-color-text, #fff);
+  }
+
+  &__dialog {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    .embedded-code-editor__panel { height: 100%; border-radius: 0; }
+    .embedded-code-editor__toolbar { min-height: 62px; padding-left: 26px; }
+    .embedded-code-editor__input { padding: 16px 26px; }
+  }
+
+  @media (max-width: 480px) {
+    &__toolbar { flex-wrap: wrap; }
+    &__actions { margin-left: auto; }
+  }
+}
