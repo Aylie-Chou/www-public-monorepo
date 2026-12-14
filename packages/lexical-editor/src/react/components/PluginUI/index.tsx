@@ -28,7 +28,7 @@ export const PluginDialog = ({
   const dialogRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    dialogRef.current?.focus()
+    dialogRef.current?.focus({ preventScroll: true })
   }, [])
 
   if (typeof document === 'undefined') {

@@ -35,6 +35,12 @@ export function registerAnnotationPlugin(editor: LexicalEditor) {
         annotationNode.append(annotationContentNode)
 
         selection.insertNodes([annotationNode])
+
+        // insertNodes selects the last descendant, which is hidden while the
+        // annotation is collapsed. Keep the caret outside to avoid scrolling
+        // the page to a selection with no visible DOM bounds.
+        const offset = annotationNode.getIndexWithinParent() + 1
+        annotationNode.getParentOrThrow().select(offset, offset)
       }
       return true
     },
