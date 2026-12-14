@@ -93,11 +93,11 @@ function renderNode(node: Node, path: string, headingAnchors: boolean): ReactNod
       </summary>
     )
     case 'annotation-content': return <div className="article-annotation-content my-2 w-full border border-t-2 border-[var(--article-box-border)] border-t-[var(--article-gold)] bg-[var(--article-box-surface)] p-3 text-justify font-default text-base font-normal leading-[2.1] tracking-[0.006em] whitespace-normal text-[var(--article-box-text)] [--article-annotation-icon-size:14px] [&>*+*]:mt-[34px]">{children}</div>
-    case 'www-quote': return <figure className={`article-quote ${node.layout === 'blockquote' ? 'blockquote' : ''}`}>{children}</figure>
+    case 'www-quote': return <figure className={`article-quote ${node.layout === 'blockquote' ? 'blockquote' : 'default'}`}>{children}</figure>
     case 'www-quote-content': return <blockquote>{children}</blockquote>
-    case 'www-quote-by': return <figcaption>{node.quoteBy}</figcaption>
+    case 'www-quote-by': return node.quoteBy ? <figcaption className="article-quote-by">{node.quoteBy}</figcaption> : null
     case 'quote': return <blockquote>{children}</blockquote>
-    case 'infobox': return <aside className="article-infobox">{children}</aside>
+    case 'infobox': return <aside className="article-infobox relative my-5 flex w-full flex-col items-start gap-5 bg-[var(--article-box-surface)] px-6 py-10 font-default text-base font-normal leading-[2.1] tracking-[0.006em] whitespace-pre-wrap text-[var(--article-box-text)] tablet:px-8 before:pointer-events-none before:absolute before:top-7 before:-right-[15px] before:h-px before:w-[58px] before:origin-right before:rotate-[34.51deg] before:bg-[var(--article-gold)] before:content-[''] after:pointer-events-none after:absolute after:bottom-[22px] after:-left-[6px] after:h-px after:w-[58px] after:origin-left after:rotate-[34.51deg] after:bg-[var(--article-gold)] after:content-[''] [&>*]:w-full">{children}</aside>
     case 'horizontalrule': return <hr />
     case 'image': {
       const src = articleMediaUrl(node.imageUrl)
@@ -128,5 +128,26 @@ function renderNodes(nodes: Node[], headingAnchors = false, parent = ''): ReactN
 }
 
 export default function RichText({ value, headingAnchors = false }: { value: unknown; headingAnchors?: boolean }) {
-  return renderNodes(contentNodes(value), headingAnchors)
+  const nodes = contentNodes(value)
+  const blocks: ReactNode[] = []
+  for (let index = 0; index < nodes.length; index++) {
+    const node = nodes[index]
+    const path = String(index)
+    if (node.type === 'image' && node.imageLayout === 'right' && nodes[index + 1]?.type === 'paragraph' && articleMediaUrl(node.imageUrl)) {
+      const children = [<Fragment key={path}>{renderNode(node, path, headingAnchors)}</Fragment>]
+      // Keep original node paths so heading anchors never depend on grouping.
+      while (nodes[index + 1]?.type === 'paragraph') {
+        index++
+        children.push(<Fragment key={index}>{renderNode(nodes[index], String(index), headingAnchors)}</Fragment>)
+      }
+      blocks.push(
+        <div key={path} className="article-image-flow col-span-full! grid max-w-none! grid-cols-subgrid gap-x-[inherit] gap-y-10 px-0! desktop:flow-root">
+          {children}
+        </div>
+      )
+    } else {
+      blocks.push(<Fragment key={path}>{renderNode(node, path, headingAnchors)}</Fragment>)
+    }
+  }
+  return blocks
 }

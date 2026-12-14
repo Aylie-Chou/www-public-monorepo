@@ -20,12 +20,15 @@ import TableOfContents from '@/components/article/table-of-contents'
 import { articleHeadings } from '@/components/article/lexical/headings'
 import { articleLayout as styles } from '@/components/article/layout-classes'
 
-function ArticleDivider({ className }: { className?: string }) {
+function ArticleDivider({ className, brief = false }: { className?: string; brief?: boolean }) {
   return (
     <div
       aria-hidden="true"
       className={clsx(
-        'block h-6 bg-[var(--article-divider)] [mask-image:url(/images/article/divider-mobile.svg)] [mask-size:100%_100%] tablet:h-[27px] tablet:[mask-image:url(/images/article/divider.svg)]',
+        'block h-6 [mask-size:100%_100%] mask-center mask-no-repeat tablet:h-[27px]',
+        brief
+          ? 'bg-[var(--article-gold)] [mask-image:url(/images/article/brief-divider-mobile.svg)] tablet:[mask-image:url(/images/article/brief-divider.svg)]'
+          : 'bg-[var(--article-divider)] [mask-image:url(/images/article/divider-mobile.svg)] tablet:[mask-image:url(/images/article/divider.svg)]',
         className
       )}
     />
@@ -83,7 +86,7 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
               <div className={styles.brief}>
                 <Lexical value={article.brief} />
               </div>
-              <ArticleDivider className={styles.divider} />
+              <ArticleDivider brief className={styles.divider} />
             </>
           )}
           <div className={styles.prose} id="article-content">
