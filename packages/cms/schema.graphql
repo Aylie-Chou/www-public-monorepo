@@ -134,24 +134,23 @@ type Post {
   authors(where: AuthorWhereInput! = {}, orderBy: [AuthorOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: AuthorWhereUniqueInput): [Author!]
   authorsCount(where: AuthorWhereInput! = {}): Int
   authorsJSON: JSON
+  copyright: String
+  theme: String
+  heroType: String
   heroImage: Photo
-  heroEmbedded: JSON
   heroSize: String
   heroCaption: String
+  heroEmbedded: JSON
   brief: JSON
   content: JSON
-  postFollowups(where: PostFollowupWhereInput! = {}, orderBy: [PostFollowupOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: PostFollowupWhereUniqueInput): [PostFollowup!]
-  postFollowupsCount(where: PostFollowupWhereInput! = {}): Int
   subcategories(where: SubcategoryWhereInput! = {}, orderBy: [SubcategoryOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: SubcategoryWhereUniqueInput): [Subcategory!]
   subcategoriesCount(where: SubcategoryWhereInput! = {}): Int
   subcategoriesOrderJson: JSON
   subcategoriesOrdered(take: Int! = 12, skip: Int! = 0): [Subcategory!]
-  style: String
   relatedTopics(where: TopicWhereInput! = {}, orderBy: [TopicOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: TopicWhereUniqueInput): [Topic!]
   relatedTopicsCount(where: TopicWhereInput! = {}): Int
   relatedTopicsOrderJson: JSON
   relatedTopicsOrdered(take: Int! = 12, skip: Int! = 0): [Topic!]
-  copyright: String
   tags(where: TagWhereInput! = {}, orderBy: [TagOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: TagWhereUniqueInput): [Tag!]
   tagsCount(where: TagWhereInput! = {}): Int
   tagsOrderJson: JSON
@@ -160,18 +159,21 @@ type Post {
   relatedPostsCount(where: PostWhereInput! = {}): Int
   relatedPostsOrderJson: JSON
   relatedPostsOrdered(take: Int! = 12, skip: Int! = 0): [Post!]
-  reviewWord: String
+  beenRelatedPosts(where: PostWhereInput! = {}, orderBy: [PostOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: PostWhereUniqueInput): [Post!]
+  beenRelatedPostsCount(where: PostWhereInput! = {}): Int
+  beenRelatedPostsOrderJson: JSON
+  beenRelatedPostsOrdered(take: Int! = 12, skip: Int! = 0): [Post!]
   ogTitle: String
   ogDescription: String
   ogImage: Photo
   pushNotifications(where: PushNotificationWhereInput! = {}, orderBy: [PushNotificationOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: PushNotificationWhereUniqueInput): [PushNotification!]
   pushNotificationsCount(where: PushNotificationWhereInput! = {}): Int
-  newPageTargetBlank: Boolean
   isFeatured: Boolean
-  beenRelatedPosts(where: PostWhereInput! = {}, orderBy: [PostOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: PostWhereUniqueInput): [Post!]
-  beenRelatedPostsCount(where: PostWhereInput! = {}): Int
-  beenRelatedPostsOrderJson: JSON
-  beenRelatedPostsOrdered(take: Int! = 12, skip: Int! = 0): [Post!]
+  newPageTargetBlank: Boolean
+  isInteractiveRoute: Boolean
+  postFollowups(where: PostFollowupWhereInput! = {}, orderBy: [PostFollowupOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: PostFollowupWhereUniqueInput): [PostFollowup!]
+  postFollowupsCount(where: PostFollowupWhereInput! = {}): Int
+  reviewWord: String
   postReadingBy(where: UserWhereInput! = {}, orderBy: [UserOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: UserWhereUniqueInput): [User!]
   postReadingByCount(where: UserWhereInput! = {}): Int
   createdAt: DateTime
@@ -196,24 +198,26 @@ input PostWhereInput {
   publishedDate: DateTimeNullableFilter
   updatedDate: DateTimeNullableFilter
   authors: AuthorManyRelationFilter
+  copyright: StringNullableFilter
+  theme: StringNullableFilter
+  heroType: StringNullableFilter
   heroImage: PhotoWhereInput
   heroSize: StringNullableFilter
   heroCaption: StringFilter
-  postFollowups: PostFollowupManyRelationFilter
   subcategories: SubcategoryManyRelationFilter
-  style: StringNullableFilter
   relatedTopics: TopicManyRelationFilter
-  copyright: StringNullableFilter
   tags: TagManyRelationFilter
   relatedPosts: PostManyRelationFilter
-  reviewWord: StringFilter
+  beenRelatedPosts: PostManyRelationFilter
   ogTitle: StringFilter
   ogDescription: StringFilter
   ogImage: PhotoWhereInput
   pushNotifications: PushNotificationManyRelationFilter
-  newPageTargetBlank: BooleanFilter
   isFeatured: BooleanFilter
-  beenRelatedPosts: PostManyRelationFilter
+  newPageTargetBlank: BooleanFilter
+  isInteractiveRoute: BooleanFilter
+  postFollowups: PostFollowupManyRelationFilter
+  reviewWord: StringFilter
   postReadingBy: UserManyRelationFilter
   createdAt: DateTimeNullableFilter
   updatedAt: DateTimeNullableFilter
@@ -238,12 +242,6 @@ input AuthorManyRelationFilter {
   every: AuthorWhereInput
   some: AuthorWhereInput
   none: AuthorWhereInput
-}
-
-input PostFollowupManyRelationFilter {
-  every: PostFollowupWhereInput
-  some: PostFollowupWhereInput
-  none: PostFollowupWhereInput
 }
 
 input SubcategoryManyRelationFilter {
@@ -281,6 +279,12 @@ input BooleanFilter {
   not: BooleanFilter
 }
 
+input PostFollowupManyRelationFilter {
+  every: PostFollowupWhereInput
+  some: PostFollowupWhereInput
+  none: PostFollowupWhereInput
+}
+
 input UserManyRelationFilter {
   every: UserWhereInput
   some: UserWhereInput
@@ -295,15 +299,17 @@ input PostOrderByInput {
   state: OrderDirection
   publishedDate: OrderDirection
   updatedDate: OrderDirection
+  copyright: OrderDirection
+  theme: OrderDirection
+  heroType: OrderDirection
   heroSize: OrderDirection
   heroCaption: OrderDirection
-  style: OrderDirection
-  copyright: OrderDirection
-  reviewWord: OrderDirection
   ogTitle: OrderDirection
   ogDescription: OrderDirection
-  newPageTargetBlank: OrderDirection
   isFeatured: OrderDirection
+  newPageTargetBlank: OrderDirection
+  isInteractiveRoute: OrderDirection
+  reviewWord: OrderDirection
   createdAt: OrderDirection
   updatedAt: OrderDirection
 }
@@ -317,32 +323,34 @@ input PostUpdateInput {
   updatedDate: DateTime
   authors: AuthorRelateToManyForUpdateInput
   authorsJSON: JSON
+  copyright: String
+  theme: String
+  heroType: String
   heroImage: PhotoRelateToOneForUpdateInput
-  heroEmbedded: JSON
   heroSize: String
   heroCaption: String
+  heroEmbedded: JSON
   brief: JSON
   content: JSON
-  postFollowups: PostFollowupRelateToManyForUpdateInput
   subcategories: SubcategoryRelateToManyForUpdateInput
   subcategoriesOrderJson: JSON
-  style: String
   relatedTopics: TopicRelateToManyForUpdateInput
   relatedTopicsOrderJson: JSON
-  copyright: String
   tags: TagRelateToManyForUpdateInput
   tagsOrderJson: JSON
   relatedPosts: PostRelateToManyForUpdateInput
   relatedPostsOrderJson: JSON
-  reviewWord: String
+  beenRelatedPosts: PostRelateToManyForUpdateInput
+  beenRelatedPostsOrderJson: JSON
   ogTitle: String
   ogDescription: String
   ogImage: PhotoRelateToOneForUpdateInput
   pushNotifications: PushNotificationRelateToManyForUpdateInput
-  newPageTargetBlank: Boolean
   isFeatured: Boolean
-  beenRelatedPosts: PostRelateToManyForUpdateInput
-  beenRelatedPostsOrderJson: JSON
+  newPageTargetBlank: Boolean
+  isInteractiveRoute: Boolean
+  postFollowups: PostFollowupRelateToManyForUpdateInput
+  reviewWord: String
   postReadingBy: UserRelateToManyForUpdateInput
   createdAt: DateTime
   updatedAt: DateTime
@@ -359,13 +367,6 @@ input PhotoRelateToOneForUpdateInput {
   create: PhotoCreateInput
   connect: PhotoWhereUniqueInput
   disconnect: Boolean
-}
-
-input PostFollowupRelateToManyForUpdateInput {
-  disconnect: [PostFollowupWhereUniqueInput!]
-  set: [PostFollowupWhereUniqueInput!]
-  create: [PostFollowupCreateInput!]
-  connect: [PostFollowupWhereUniqueInput!]
 }
 
 input SubcategoryRelateToManyForUpdateInput {
@@ -403,6 +404,13 @@ input PushNotificationRelateToManyForUpdateInput {
   connect: [PushNotificationWhereUniqueInput!]
 }
 
+input PostFollowupRelateToManyForUpdateInput {
+  disconnect: [PostFollowupWhereUniqueInput!]
+  set: [PostFollowupWhereUniqueInput!]
+  create: [PostFollowupCreateInput!]
+  connect: [PostFollowupWhereUniqueInput!]
+}
+
 input UserRelateToManyForUpdateInput {
   disconnect: [UserWhereUniqueInput!]
   set: [UserWhereUniqueInput!]
@@ -424,32 +432,34 @@ input PostCreateInput {
   updatedDate: DateTime
   authors: AuthorRelateToManyForCreateInput
   authorsJSON: JSON
+  copyright: String
+  theme: String
+  heroType: String
   heroImage: PhotoRelateToOneForCreateInput
-  heroEmbedded: JSON
   heroSize: String
   heroCaption: String
+  heroEmbedded: JSON
   brief: JSON
   content: JSON
-  postFollowups: PostFollowupRelateToManyForCreateInput
   subcategories: SubcategoryRelateToManyForCreateInput
   subcategoriesOrderJson: JSON
-  style: String
   relatedTopics: TopicRelateToManyForCreateInput
   relatedTopicsOrderJson: JSON
-  copyright: String
   tags: TagRelateToManyForCreateInput
   tagsOrderJson: JSON
   relatedPosts: PostRelateToManyForCreateInput
   relatedPostsOrderJson: JSON
-  reviewWord: String
+  beenRelatedPosts: PostRelateToManyForCreateInput
+  beenRelatedPostsOrderJson: JSON
   ogTitle: String
   ogDescription: String
   ogImage: PhotoRelateToOneForCreateInput
   pushNotifications: PushNotificationRelateToManyForCreateInput
-  newPageTargetBlank: Boolean
   isFeatured: Boolean
-  beenRelatedPosts: PostRelateToManyForCreateInput
-  beenRelatedPostsOrderJson: JSON
+  newPageTargetBlank: Boolean
+  isInteractiveRoute: Boolean
+  postFollowups: PostFollowupRelateToManyForCreateInput
+  reviewWord: String
   postReadingBy: UserRelateToManyForCreateInput
   createdAt: DateTime
   updatedAt: DateTime
@@ -464,12 +474,6 @@ input AuthorRelateToManyForCreateInput {
 input PhotoRelateToOneForCreateInput {
   create: PhotoCreateInput
   connect: PhotoWhereUniqueInput
-}
-
-input PostFollowupRelateToManyForCreateInput {
-  create: [PostFollowupCreateInput!]
-  connect: [PostFollowupWhereUniqueInput!]
-  set: [PostFollowupWhereUniqueInput!]
 }
 
 input SubcategoryRelateToManyForCreateInput {
@@ -500,6 +504,12 @@ input PushNotificationRelateToManyForCreateInput {
   create: [PushNotificationCreateInput!]
   connect: [PushNotificationWhereUniqueInput!]
   set: [PushNotificationWhereUniqueInput!]
+}
+
+input PostFollowupRelateToManyForCreateInput {
+  create: [PostFollowupCreateInput!]
+  connect: [PostFollowupWhereUniqueInput!]
+  set: [PostFollowupWhereUniqueInput!]
 }
 
 input UserRelateToManyForCreateInput {

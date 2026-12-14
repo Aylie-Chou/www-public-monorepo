@@ -18,6 +18,13 @@ import relationshipUtil, {
   type OrderedRelationshipConfig,
 } from './utils/manual-order-relationship'
 
+const defaultHeroFieldMode = {
+  hidden: { heroType: { equals: 'embedded:fullscreen' } },
+}
+const embeddedHeroFieldMode = {
+  hidden: { heroType: { equals: 'default' } },
+}
+
 const relatedTopics: OrderedRelationshipConfig = {
   fieldName: 'relatedTopics',
   relationshipConfig: {
@@ -131,18 +138,48 @@ const listConfigurations = list({
         itemView: { fieldMode: 'edit' },
       },
     }),
-    heroImage: relationship({ ui: { label: '首圖' }, ref: 'Photo' }),
-    heroEmbedded: json({
+    copyright: select({
+      ui: { label: '版權使用' },
+
+      options: [
+        { label: 'Copyrighted', value: 'copyrighted' },
+        { label: 'Creative Commons', value: 'cc' },
+      ],
+      defaultValue: 'copyrighted',
+    }),
+    theme: select({
+      ui: { label: '色彩模式' },
+
+      options: [
+        { label: 'Default', value: 'default' },
+        { label: 'Photography', value: 'photography' },
+        { label: 'Custom', value: 'custom' },
+      ],
+      defaultValue: 'default',
+    }),
+    heroType: select({
+      ui: { label: '首圖模式' },
+
+      options: [
+        { label: 'Default', value: 'default' },
+        { label: 'Embedded Fullscreen', value: 'embedded:fullscreen' },
+      ],
+      defaultValue: 'default',
+    }),
+    heroImage: relationship({
       ui: {
-        label: '首圖 Embedded',
-        views: './lists/views/wysiwyg-editor',
-        createView: { fieldMode: 'edit' },
-        listView: { fieldMode: 'hidden' },
-        itemView: { fieldMode: 'edit' },
+        label: '首圖',
+        createView: { fieldMode: defaultHeroFieldMode },
+        itemView: { fieldMode: defaultHeroFieldMode },
       },
+      ref: 'Photo',
     }),
     heroSize: select({
-      ui: { label: '首圖尺寸' },
+      ui: {
+        label: '首圖尺寸',
+        createView: { fieldMode: defaultHeroFieldMode },
+        itemView: { fieldMode: defaultHeroFieldMode },
+      },
 
       options: [
         { label: 'Small', value: 'small' },
@@ -153,9 +190,22 @@ const listConfigurations = list({
       defaultValue: 'medium',
     }),
     heroCaption: text({
-      ui: { label: '首圖圖說' },
+      ui: {
+        label: '首圖圖說',
+        createView: { fieldMode: defaultHeroFieldMode },
+        itemView: { fieldMode: defaultHeroFieldMode },
+      },
 
       validation: { isRequired: false },
+    }),
+    heroEmbedded: json({
+      ui: {
+        label: '首圖 Embedded',
+        views: './lists/views/wysiwyg-editor',
+        createView: { fieldMode: embeddedHeroFieldMode },
+        listView: { fieldMode: 'hidden' },
+        itemView: { fieldMode: embeddedHeroFieldMode },
+      },
     }),
     brief: json({
       ui: {
@@ -175,12 +225,6 @@ const listConfigurations = list({
         itemView: { fieldMode: 'edit' },
       },
     }),
-    postFollowups: relationship({
-      ref: 'PostFollowup.posts',
-      many: true,
-
-      ui: { label: '後續追蹤', labelField: 'title' },
-    }),
     ...group({
       label: '分類',
 
@@ -188,33 +232,12 @@ const listConfigurations = list({
         ...relationshipUtil.relationshipAndExtendedFields(subcategories),
       },
     }),
-    style: select({
-      ui: { label: '文章版式' },
-
-      options: [
-        { label: 'Default', value: 'default' },
-        { label: 'Photography', value: 'photography' },
-        { label: 'Embedded full default', value: 'embedded:full' },
-        { label: 'Pink', value: 'pink' },
-        { label: 'Series I', value: 'interactive' },
-      ],
-      defaultValue: 'default',
-    }),
     ...group({
       label: '專題',
 
       fields: {
         ...relationshipUtil.relationshipAndExtendedFields(relatedTopics),
       },
-    }),
-    copyright: select({
-      ui: { label: '版權使用' },
-
-      options: [
-        { label: 'Copyrighted', value: 'copyrighted' },
-        { label: 'Creative Commons', value: 'cc' },
-      ],
-      defaultValue: 'copyrighted',
     }),
     ...group({
       label: '標籤',
@@ -230,13 +253,12 @@ const listConfigurations = list({
         ...relationshipUtil.relationshipAndExtendedFields(relatedPosts),
       },
     }),
-    reviewWord: text({
-      validation: {
-        length: {
-          max: 18,
-        },
+    ...group({
+      label: '關聯文章',
+
+      fields: {
+        ...relationshipUtil.relationshipAndExtendedFields(beenRelatedPosts),
       },
-      ui: { label: '回顧說明', description: '18 字元以內' },
     }),
     ogTitle: text({
       ui: { label: 'og:title' },
@@ -254,22 +276,34 @@ const listConfigurations = list({
 
       ui: { label: '推播', labelField: 'labelForCMS' },
     }),
-    newPageTargetBlank: checkbox({
-      ui: { label: '另開新頁' },
-
-      defaultValue: false,
-    }),
     isFeatured: checkbox({
       ui: { label: '首頁大圖輪播' },
 
       defaultValue: false,
     }),
-    ...group({
-      label: '關聯文章',
+    newPageTargetBlank: checkbox({
+      ui: { label: '另開新頁' },
 
-      fields: {
-        ...relationshipUtil.relationshipAndExtendedFields(beenRelatedPosts),
+      defaultValue: false,
+    }),
+    isInteractiveRoute: checkbox({
+      ui: { label: '此為獨立設計頁面，使用「/i/」前往' },
+
+      defaultValue: false,
+    }),
+    postFollowups: relationship({
+      ref: 'PostFollowup.posts',
+      many: true,
+
+      ui: { label: '後續追蹤', labelField: 'title' },
+    }),
+    reviewWord: text({
+      validation: {
+        length: {
+          max: 18,
+        },
       },
+      ui: { label: '回顧說明', description: '18 字元以內' },
     }),
     postReadingBy: relationship({
       ref: 'User.postReading',

@@ -36,7 +36,7 @@ const fetchPostsOfATag = async (
           slug
           title
           subtitle
-          style
+          isInteractiveRoute
           publishedDate
           ogImage {
             imageFile {

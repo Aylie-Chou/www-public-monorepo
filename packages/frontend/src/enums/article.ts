@@ -1,7 +1,10 @@
-export enum Style {
-  PINK = 'pink',
+export enum Theme {
   DEFAULT = 'default',
   PHOTOGRAPHY = 'photography',
-  INTERACTIVE = 'interactive',
-  EMBEDDED = 'embedded:full',
+  CUSTOM = 'custom',
+}
+
+export enum HeroType {
+  DEFAULT = 'default',
+  EMBEDDED = 'embedded:fullscreen',
 }

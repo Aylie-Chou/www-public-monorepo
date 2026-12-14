@@ -1,9 +1,10 @@
 import type { CSSProperties } from 'react'
-import { Style } from '@/enums/article'
+import { Theme } from '@/enums/article'
 
 export type ArticleTheme = 'normal' | 'photography'
-export const getArticleTheme = (style?: string): ArticleTheme =>
-  style === Style.PHOTOGRAPHY ? 'photography' : 'normal'
+// Custom uses the default palette until the CMS exposes theme overrides.
+export const getArticleTheme = (theme?: string): ArticleTheme =>
+  theme === Theme.PHOTOGRAPHY ? 'photography' : 'normal'
 
 const normal = {
   page: '#f1f1f1',
@@ -29,9 +30,17 @@ const normal = {
   'annotation-box': '#262626',
   control: '#808080',
   'control-hover': '#404040',
-  'tag-hover': '#9f7544',
+  'metadata-tag-hover-text': '#808080',
+  'metadata-tag-hover-border': '#808080',
+  'metadata-tag-hover-background': '#ffffff',
   'toolbar-icon': '#808080',
+  'tab-bar-background': '#f1f1f1',
+  'tab-bar-border': '#cdcdcd',
+  'tab-bar-label': '#808080',
+  'aside-toolbar-hover': '#404040',
   'social-surface': '#ffffff',
+  'toc-panel': '#ffffff',
+  'toc-tab-label': '#808080',
   'icon-filter': 'none',
 }
 const photography: typeof normal = {
@@ -44,15 +53,23 @@ const photography: typeof normal = {
   link: '#c09662',
   quote: '#9c9c9c',
   'card-date': '#9c9c9c',
-  divider: '#bbbbbb',
+  divider: '#9c9c9c',
   'annotation-body': '#ffffff',
   'annotation-quote': '#cdcdcd',
   'annotation-brief': '#ffffff',
   control: '#bbbbbb',
   'control-hover': '#ffffff',
-  'tag-hover': '#ffffff',
+  'metadata-tag-hover-text': '#ffffff',
+  'metadata-tag-hover-border': '#ffffff',
+  'metadata-tag-hover-background': 'transparent',
   'toolbar-icon': '#f1f1f1',
+  'tab-bar-background': '#052142',
+  'tab-bar-border': '#143071',
+  'tab-bar-label': '#e2e2e2',
+  'aside-toolbar-hover': '#e3be98',
   'social-surface': '#24364b',
+  'toc-panel': '#24364b',
+  'toc-tab-label': '#cdcdcd',
   'icon-filter': 'brightness(0) invert(0.945)',
 }
 

@@ -38,7 +38,7 @@ export const fetchTagWithFirstPagePost = async ({
           slug
           title
           subtitle
-          style
+          isInteractiveRoute
           publishedDate
           ogImage {
             imageFile {

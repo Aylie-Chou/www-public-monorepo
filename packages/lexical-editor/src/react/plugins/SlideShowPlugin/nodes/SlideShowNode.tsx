@@ -3,6 +3,7 @@ import {
   $applyNodeReplacement,
   $getNodeByKey,
   DecoratorNode,
+  SKIP_DOM_SELECTION_TAG,
   type DOMConversionMap,
   type DOMConversionOutput,
   type DOMExportOutput,
@@ -69,12 +70,16 @@ const SlideShow: FC<SlideShowProps> = ({ nodeKey, slides }) => {
   }, [editor])
 
   const confirm = (nextSlides: SlideShowSlide[]) => {
-    editor.update(() => {
-      const node = $getNodeByKey(nodeKey)
-      if ($isSlideShowNode(node)) {
-        node.updateSlides(nextSlides)
-      }
-    })
+    editor.update(
+      () => {
+        const node = $getNodeByKey(nodeKey)
+        if ($isSlideShowNode(node)) {
+          node.updateSlides(nextSlides)
+        }
+      },
+      // Updating dialog data should not restore an old caret in the editor.
+      { tag: SKIP_DOM_SELECTION_TAG }
+    )
   }
 
   const deleteSlideShow = () => {

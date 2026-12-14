@@ -1,5 +1,4 @@
 import type { Tag } from '@/types/article'
-import type { Style } from '@/enums/article'
 
 export type FetchBySlugParams = {
   slug: string
@@ -11,7 +10,7 @@ export type PostMetaFromRes = {
   slug: string
   title: string
   subtitle: string
-  style: Style
+  isInteractiveRoute: boolean
   publishedDate: string
   ogImage?: {
     imageFile: {

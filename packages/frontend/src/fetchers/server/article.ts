@@ -12,7 +12,7 @@ export const fetchArticle = cache(async (slug: string): Promise<ArticleDetail | 
   const query = `
     query Article($where: PostWhereInput!) {
       posts(where: $where, take: 1) {
-        id slug title subtitle style publishedDate updatedDate createdAt
+        id slug title subtitle theme heroType isInteractiveRoute publishedDate updatedDate createdAt
         ogTitle ogDescription copyright heroSize heroCaption
         heroEmbedded brief content authorsJSON relatedPostsOrderJson
         heroImage { name imageFile { url } }
@@ -24,7 +24,7 @@ export const fetchArticle = cache(async (slug: string): Promise<ArticleDetail | 
         }
         relatedTopics: relatedTopicsOrdered { title slug state }
         relatedPosts(where: { state: { equals: "published" } }) {
-          id slug title style publishedDate
+          id slug title isInteractiveRoute publishedDate
           ogImage { name imageFile { url } }
         }
       }

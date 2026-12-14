@@ -23,6 +23,11 @@ export const LexicalBox = styled.div`
   border: 1px solid #e1e5e9;
   border-radius: 6px;
 
+  &[data-article-field='heroEmbedded'] {
+    border: 0;
+    background: transparent;
+  }
+
   &::selection {
     background-color: ${colorSupportive.heavy};
     color: ${colorGrayscale.white};

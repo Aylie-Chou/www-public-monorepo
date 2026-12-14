@@ -34,7 +34,7 @@ export const fetchPostsOfACategorySet = async (
         posts(where: $postsWhere2, take: $take, skip: $skip) {
           slug
           title
-          style
+          isInteractiveRoute
           publishedDate
           ogImage {
             imageFile {
