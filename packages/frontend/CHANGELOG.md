@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.56](https://github.com/twreporter/www-public-monorepo/compare/www-frontend@0.1.0-beta.55...www-frontend@0.1.0-beta.56) (2026-12-14)
+
+
+### Bug Fixes
+
+* address review comments ([bc6dc73](https://github.com/twreporter/www-public-monorepo/commit/bc6dc732f4256d676fb5862a1831d2e5a093a481))
+* **frontend:** address article components style ([47d6465](https://github.com/twreporter/www-public-monorepo/commit/47d646504aa3a2ae99ef855e2680dc0ca456ae96))
+* **frontend:** address toolbar & tabbar style ([6cd6037](https://github.com/twreporter/www-public-monorepo/commit/6cd6037491535119775efe99ff711354411a7bdd))
+* **frontend:** hide embedded hero image caption ([b131086](https://github.com/twreporter/www-public-monorepo/commit/b13108660e69a85bfe5fbc68a3a14f80df1e39b5))
+* **frontend:** hide if no related posts ([3943764](https://github.com/twreporter/www-public-monorepo/commit/39437647b579679de878ddf58a791497d2c2aa59))
+* **frontend:** update article components style ([4117176](https://github.com/twreporter/www-public-monorepo/commit/4117176090ac1ebb6226205661ca3d678859d9f8))
+* **frontend:** use new added `isInteractiveRoute` ([972ff4c](https://github.com/twreporter/www-public-monorepo/commit/972ff4cdb3733f6a8d241416bcf9c65d0ba63bb2))
+
+
+### Features
+
+* **frontend:** add TOC for article page ([958d0e7](https://github.com/twreporter/www-public-monorepo/commit/958d0e74f9442e90c9833b3396861dc114060ebe))
+
+
+
+
+
 # [0.1.0-beta.55](https://github.com/twreporter/www-public-monorepo/compare/www-frontend@0.1.0-beta.54...www-frontend@0.1.0-beta.55) (2026-11-30)
 
 

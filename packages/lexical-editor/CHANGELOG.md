@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.2.0-beta.29](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/lexical-editor@0.2.0-beta.28...@twreporter/lexical-editor@0.2.0-beta.29) (2026-12-14)
+
+
+### Bug Fixes
+
+* **cms, lexical-editor:** editing scrolling issue ([567671e](https://github.com/twreporter/www-public-monorepo/commit/567671ebcd6a841ff63ab2fc473d0ae8c647887e))
+* **lexical-editor:** update embedded editor style ([271f73f](https://github.com/twreporter/www-public-monorepo/commit/271f73f851e1d867630919267365e0b6b55fa546))
+
+
+
+
+
 # [0.2.0-beta.28](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/lexical-editor@0.2.0-beta.27...@twreporter/lexical-editor@0.2.0-beta.28) (2026-11-30)
 
 

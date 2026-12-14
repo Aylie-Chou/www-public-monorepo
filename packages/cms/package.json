@@ -1,6 +1,6 @@
 {
   "name": "www-cms",
-  "version": "0.1.0-beta.56",
+  "version": "0.1.0-beta.57",
   "private": true,
   "packageManager": "yarn@4.6.0",
   "scripts": {
@@ -35,7 +35,7 @@
     "@prisma/adapter-mariadb": "^7.9.0",
     "@prisma/client": "^7.9.0",
     "@twreporter/core": "^1.28.0",
-    "@twreporter/lexical-editor": "^0.2.0-beta.28",
+    "@twreporter/lexical-editor": "^0.2.0-beta.29",
     "exifreader": "^4.23.3",
     "express": "^5.2.1",
     "graphql": "^16.14.2",

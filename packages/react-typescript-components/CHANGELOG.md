@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.33](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/react-typescript-components@0.1.0-beta.32...@twreporter/react-typescript-components@0.1.0-beta.33) (2026-12-14)
+
+
+### Bug Fixes
+
+* **frontend:** address toolbar & tabbar style ([6cd6037](https://github.com/twreporter/www-public-monorepo/commit/6cd6037491535119775efe99ff711354411a7bdd))
+
+
+
+
+
 # [0.1.0-beta.32](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/react-typescript-components@0.1.0-beta.31...@twreporter/react-typescript-components@0.1.0-beta.32) (2026-11-30)
 
 

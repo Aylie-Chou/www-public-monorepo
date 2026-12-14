@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.57](https://github.com/twreporter/www-public-monorepo/compare/www-cms@0.1.0-beta.56...www-cms@0.1.0-beta.57) (2026-12-14)
+
+
+### Bug Fixes
+
+* address review comments ([bc6dc73](https://github.com/twreporter/www-public-monorepo/commit/bc6dc732f4256d676fb5862a1831d2e5a093a481))
+* **cms, lexical-editor:** editing scrolling issue ([567671e](https://github.com/twreporter/www-public-monorepo/commit/567671ebcd6a841ff63ab2fc473d0ae8c647887e))
+* **cms:** update Post list fields ([d3007cc](https://github.com/twreporter/www-public-monorepo/commit/d3007cc4b2d87fd0beb770e1de6b26dd9b6be9bc))
+* **cms:** update Post list fields ([30f731c](https://github.com/twreporter/www-public-monorepo/commit/30f731c94c63bd7badb41074ce02287fc12c97e9))
+
+
+
+
+
 # [0.1.0-beta.56](https://github.com/twreporter/www-public-monorepo/compare/www-cms@0.1.0-beta.55...www-cms@0.1.0-beta.56) (2026-11-30)
 
 
