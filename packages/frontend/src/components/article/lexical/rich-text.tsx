@@ -85,10 +85,10 @@ function renderNode(node: Node, path: string, headingAnchors: boolean): ReactNod
     }
     // Closed details must be inline-block: their hidden content wrapper can
     // otherwise break the line. Open details let the panel span the paragraph.
-    case 'annotation': return <details className="article-annotation inline-block open:inline [&[open]>summary>.article-annotation-icon]:rotate-180">{children}</details>
+    case 'annotation': return <details className="article-annotation inline-block max-w-full open:inline [&[open]>summary>.article-annotation-icon]:rotate-180">{children}</details>
     case 'annotated-text': return (
-      <summary className="inline-flex cursor-pointer list-none items-center gap-[5px] whitespace-nowrap pr-[5px] align-baseline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--article-gold)] [&::-webkit-details-marker]:hidden">
-        {node.text}
+      <summary className="inline-flex max-w-full cursor-pointer list-none items-center gap-[5px] whitespace-normal pr-[5px] align-baseline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--article-gold)] [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 [overflow-wrap:anywhere]">{node.text}</span>
         <span aria-hidden="true" className="article-annotation-icon relative size-[var(--article-annotation-icon-size,16px)] shrink-0 before:absolute before:inset-[2px] before:rounded-full before:border before:border-current before:content-[''] after:absolute after:top-[45%] after:left-1/2 after:size-[30%] after:-translate-x-1/2 after:-translate-y-1/2 after:rotate-45 after:border-r after:border-b after:border-current after:content-['']" />
       </summary>
     )

@@ -28,10 +28,10 @@ export const Field = ({
   onChange,
   itemValue,
 }: FieldProps<typeof controller>) => {
-  const postStyle = itemValue?.style as SelectValue | undefined
+  const postTheme = itemValue?.theme as SelectValue | undefined
   const articleTheme =
     field.listKey === 'Post'
-      ? postStyle?.value?.value === 'photography'
+      ? postTheme?.value?.value === 'photography'
         ? 'photography'
         : 'default'
       : undefined
