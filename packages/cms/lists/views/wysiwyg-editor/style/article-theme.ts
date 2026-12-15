@@ -79,10 +79,17 @@ export const articleThemeCss = css`
       }
 
       .TwreporterTheme__link {
-        color: var(--article-link);
-        border-bottom-color: color-mix(in srgb, currentColor 50%, transparent);
-        span, em, strong { color: inherit !important; }
-        &:hover { border-bottom-color: currentColor; }
+        color: inherit;
+        border-bottom: 0;
+        text-decoration: underline solid color-mix(in srgb, currentColor 50%, transparent);
+        text-decoration-thickness: 0.02em;
+        text-underline-offset: 0.3em;
+        text-decoration-skip-ink: none;
+
+        &:hover {
+          color: var(--article-link);
+          text-decoration-color: currentColor;
+        }
       }
 
       .Annotation__text {
