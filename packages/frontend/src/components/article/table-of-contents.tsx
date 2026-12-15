@@ -102,26 +102,48 @@ export default function TableOfContents({
               <a
                 href={`#${id}`}
                 aria-current={current === id ? 'location' : undefined}
-                className="flex items-start gap-[5px] text-[var(--article-meta)] no-underline hover:text-[var(--article-link)] aria-[current=location]:text-[var(--article-link)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--article-link)]"
-                onClick={() => {
+                className="flex items-start gap-[5px] text-[var(--article-toc-text)] no-underline hover:text-[var(--article-link)] aria-[current=location]:text-[var(--article-link)] aria-[current=location]:font-bold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--article-link)]"
+                onClick={(event) => {
+                  if (
+                    event.button !== 0 ||
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey
+                  )
+                    return
+                  const target = document.getElementById(id)
+                  if (!target) return
+                  event.preventDefault()
                   setOpen(false)
                   setCurrent(id)
-                  // Expand any disclosure containing the destination before the native jump.
-                  const target = document.getElementById(id)
+                  // Expand disclosures before measuring the scroll destination.
                   let parent = target?.parentElement
                   while (parent) {
                     if (parent instanceof HTMLDetailsElement) parent.open = true
                     parent = parent.parentElement
                   }
-                  target?.focus({ preventScroll: true })
+                  target.focus({ preventScroll: true })
+                  const hash = `#${encodeURIComponent(id)}`
+                  if (window.location.hash !== hash) {
+                    window.history.pushState(window.history.state, '', hash)
+                  }
+                  target.scrollIntoView({
+                    behavior: window.matchMedia(
+                      '(prefers-reduced-motion: reduce)'
+                    ).matches
+                      ? 'instant'
+                      : 'smooth',
+                    block: 'start',
+                  })
                 }}
               >
                 <span
                   className={clsx(
                     'h-[9px] shrink-0 border-b-2 border-current',
                     current === id
-                      ? 'w-5 desktop:w-[30px] desktop:group-hover/toc:w-5 desktop:group-focus-within/toc:w-5'
-                      : 'w-[10px]'
+                      ? 'text-[var(--article-link)] w-5 desktop:w-[30px] desktop:group-hover/toc:w-5 desktop:group-focus-within/toc:w-5'
+                      : 'w-[10px] text-[var(--article-toc-text)]'
                   )}
                   aria-hidden="true"
                 />

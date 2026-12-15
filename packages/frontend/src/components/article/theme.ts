@@ -41,7 +41,8 @@ const normal = {
   'aside-toolbar-hover': '#404040',
   'social-surface': '#ffffff',
   'toc-panel': '#ffffff',
-  'toc-tab-label': '#808080',
+  'toc-text': '#666666',
+  'toc-tab-label': '#404040',
   'icon-filter': 'none',
 }
 const photography: typeof normal = {
@@ -71,6 +72,7 @@ const photography: typeof normal = {
   'aside-toolbar-hover': '#e3be98',
   'social-surface': '#24364b',
   'toc-panel': '#24364b',
+  'toc-text': '#9c9c9c',
   'toc-tab-label': '#cdcdcd',
   'icon-filter': 'brightness(0) invert(0.945)',
 }
