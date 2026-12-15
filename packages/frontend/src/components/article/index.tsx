@@ -14,6 +14,7 @@ import Lexical, { contentNodes } from '@/components/article/lexical/rich-text'
 import ArticleToolbar from '@/components/article/toolbar/aside-toolbar'
 import TabBar from '@/components/article/toolbar/tab-bar'
 import Hero from '@/components/article/hero'
+import Followups, { FOLLOWUPS_HEADING } from '@/components/article/followups'
 import RelatedArticles from '@/components/article/related-articles'
 import SupportBox from '@/components/article/support-box'
 import Copyright from '@/components/article/copyright'
@@ -50,7 +51,11 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
     ? `${INTERNAL_ROUTES.topics}/${encodeURIComponent(topic.slug)}`
     : undefined
   const hasBrief = contentNodes(article.brief).length > 0
-  const headings = articleHeadings(contentNodes(article.content))
+  const followups = article.postFollowups ?? []
+  const headings = [
+    ...articleHeadings(contentNodes(article.content)),
+    ...(followups.length ? [FOLLOWUPS_HEADING] : []),
+  ]
 
   return (
     <article
@@ -105,8 +110,11 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
               <ArticleDivider brief className={styles.divider} />
             </>
           )}
-          <div className={styles.prose} id="article-content">
-            <Lexical value={article.content} headingAnchors />
+          <div className={styles.content} id="article-content">
+            <div className={styles.prose}>
+              <Lexical value={article.content} headingAnchors />
+            </div>
+            <Followups followups={followups} theme={theme} />
           </div>
           <aside className={styles.metadataBottom} aria-label="文末文章資訊">
             <SidebarMetadata article={article} />

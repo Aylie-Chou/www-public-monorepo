@@ -6,7 +6,7 @@ const readingColumn =
   'col-span-full min-w-0 tablet:col-[2/span_10] tablet:max-w-[624px] tablet:max-desktop:w-full tablet:max-desktop:justify-self-center desktop:col-[1/span_6]'
 const pageColumn =
   'col-span-full min-w-0 tablet:col-[2/span_10] tablet:max-w-[624px] tablet:max-desktop:w-full tablet:max-desktop:justify-self-center desktop:col-[4/span_6]'
-const richTextStyles = [
+export const richTextStyles = [
   // Keep list indentation on each item so it adds to the reading-column gutter.
   '[&_ol]:list-decimal [&_ul]:list-disc [&_li]:ml-[calc(16px+1.5em)] [&_ul>li::marker]:text-[0.65em]',
   '[&_strong]:font-bold [&_strong]:text-inherit',
@@ -28,6 +28,8 @@ export const articleLayout = {
     'relative min-h-[var(--article-toolbar-height)] flex-1 print:hidden',
   stickyToolbar:
     'sticky top-[max(0px,calc((100dvh-var(--article-toolbar-height))/2))]',
+  content: subgrid,
+  followups: clsx(readingColumn, 'pt-5 tablet:px-8'),
   reading: clsx(subgrid, 'desktop:col-[4/-1] desktop:row-start-1'),
   metadataTop: clsx(readingColumn, 'pb-5 desktop:hidden'),
   metadataBottom: clsx(readingColumn, 'py-5 desktop:hidden'),
