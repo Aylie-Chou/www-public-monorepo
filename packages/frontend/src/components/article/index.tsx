@@ -1,4 +1,6 @@
 import clsx from 'clsx'
+import { HeroType } from '@/enums/article'
+import { articleImageUrl } from '@/components/article/lexical/data'
 import { SiteArticleTheme } from '@/contexts/article-theme'
 import {
   getArticleTheme,
@@ -20,7 +22,13 @@ import TableOfContents from '@/components/article/table-of-contents'
 import { articleHeadings } from '@/components/article/lexical/headings'
 import { articleLayout as styles } from '@/components/article/layout-classes'
 
-function ArticleDivider({ className, brief = false }: { className?: string; brief?: boolean }) {
+function ArticleDivider({
+  className,
+  brief = false,
+}: {
+  className?: string
+  brief?: boolean
+}) {
   return (
     <div
       aria-hidden="true"
@@ -51,7 +59,15 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
       style={getArticleThemeStyle(theme)}
       className={styles.page}
     >
-      <SiteArticleTheme theme={theme} />
+      <SiteArticleTheme
+        theme={
+          article.heroType !== HeroType.EMBEDDED &&
+          article.heroSize === 'full' &&
+          articleImageUrl(article.heroImage)
+            ? 'transparent'
+            : theme
+        }
+      />
       {headings.length > 0 && (
         <TableOfContents headings={headings} theme={theme} />
       )}
