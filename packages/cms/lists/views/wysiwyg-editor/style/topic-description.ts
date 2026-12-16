@@ -13,7 +13,7 @@ export const TopicDescriptionStyleWrapper = styled(StyleWrapper)`
     padding-top: 20px;
     text-align: center;
     font-size: 18px;
-    width: 38em;
+    max-width: 38em;
     margin: 0 auto;
   }
 

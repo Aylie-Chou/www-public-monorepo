@@ -1,6 +1,9 @@
 import styled from '@emotion/styled'
+import { inlineFormattingCss } from './inline-formatting'
 
 export const TopicTeamStyleWrapper = styled.div`
+  ${inlineFormattingCss}
+
   .editor {
     /* twreporter style */
     font-family: "Roboto Slab", "Noto Sans TC", sans-serif;

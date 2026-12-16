@@ -85,6 +85,7 @@ export const articleThemeCss = css`
         text-decoration-thickness: 0.02em;
         text-underline-offset: 0.3em;
         text-decoration-skip-ink: none;
+        span, em, strong { color: inherit !important; }
 
         &:hover {
           color: var(--article-link);
