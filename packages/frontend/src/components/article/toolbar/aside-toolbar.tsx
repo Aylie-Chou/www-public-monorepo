@@ -23,7 +23,7 @@ export default function ArticleToolbar({
     const url = encodeURIComponent(window.location.href)
     const endpoints: Record<string, string> = {
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
-      twitter: `https://twitter.com/intent/tweet?url=${url}&text=${encodeURIComponent(title)}`,
+      twitter: `https://x.com/intent/tweet?url=${url}&text=${encodeURIComponent(title)}`,
       line: `https://social-plugins.line.me/lineit/share?url=${url}`,
     }
     window.open(endpoints[service], '_blank', 'noopener,noreferrer')
@@ -67,7 +67,7 @@ export default function ArticleToolbar({
           className="rounded-full bg-[var(--article-social-surface)]"
           type="button"
           key={service}
-          aria-label={`分享到 ${service}`}
+          aria-label={`分享到 ${service === 'twitter' ? 'X' : service}`}
           onClick={() => shareTo(service)}
         >
           <ArticleToolIcon name={service} />
