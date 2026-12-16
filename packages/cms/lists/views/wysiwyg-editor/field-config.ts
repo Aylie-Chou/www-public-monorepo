@@ -3,6 +3,10 @@ import type { EditorConfig } from '@twreporter/lexical-editor/core'
 import { StyleWrapper } from './style'
 import { PostContentStyleWrapper } from './style/post-content'
 import { HeroEmbeddedStyleWrapper } from './style/hero-embedded'
+import { AuthorBioStyleWrapper } from './style/author-bio'
+import { TopicTeamStyleWrapper } from './style/topic-team-description'
+import { TopicDescriptionStyleWrapper } from './style/topic-description'
+import { PostFollowupContentStyleWrapper } from './style/postfollowup-content'
 
 type FieldEditorConfig = {
   ContentStyle: ComponentType<PropsWithChildren>
@@ -18,7 +22,7 @@ const defaultFieldConfig: FieldEditorConfig = {
 // Add field-specific styles and editor options here; the field view stays generic.
 export const fieldConfigs = {
   'Author.bio': {
-    ContentStyle: StyleWrapper,
+    ContentStyle: AuthorBioStyleWrapper,
     mode: 'rich-text',
     features: {
       image: false,
@@ -57,7 +61,7 @@ export const fieldConfigs = {
     },
   },
   'PostFollowup.content': {
-    ContentStyle: StyleWrapper,
+    ContentStyle: PostFollowupContentStyleWrapper,
     mode: 'rich-text',
     features: {
       image: true,
@@ -70,7 +74,7 @@ export const fieldConfigs = {
     },
   },
   'Topic.teamDescription': {
-    ContentStyle: StyleWrapper,
+    ContentStyle: TopicTeamStyleWrapper,
     mode: 'rich-text',
     features: {
       image: true,
@@ -83,7 +87,7 @@ export const fieldConfigs = {
     },
   },
   'Topic.description': {
-    ContentStyle: StyleWrapper,
+    ContentStyle: TopicDescriptionStyleWrapper,
     mode: 'rich-text',
     features: {
       image: true,

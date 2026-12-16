@@ -1,4 +1,6 @@
 import clsx from 'clsx'
+import { HeroType } from '@/enums/article'
+import { articleImageUrl } from '@/components/article/lexical/data'
 import { SiteArticleTheme } from '@/contexts/article-theme'
 import {
   getArticleTheme,
@@ -12,6 +14,7 @@ import Lexical, { contentNodes } from '@/components/article/lexical/rich-text'
 import ArticleToolbar from '@/components/article/toolbar/aside-toolbar'
 import TabBar from '@/components/article/toolbar/tab-bar'
 import Hero from '@/components/article/hero'
+import Followups, { FOLLOWUPS_HEADING } from '@/components/article/followups'
 import RelatedArticles from '@/components/article/related-articles'
 import SupportBox from '@/components/article/support-box'
 import Copyright from '@/components/article/copyright'
@@ -20,7 +23,13 @@ import TableOfContents from '@/components/article/table-of-contents'
 import { articleHeadings } from '@/components/article/lexical/headings'
 import { articleLayout as styles } from '@/components/article/layout-classes'
 
-function ArticleDivider({ className, brief = false }: { className?: string; brief?: boolean }) {
+function ArticleDivider({
+  className,
+  brief = false,
+}: {
+  className?: string
+  brief?: boolean
+}) {
   return (
     <div
       aria-hidden="true"
@@ -42,7 +51,11 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
     ? `${INTERNAL_ROUTES.topics}/${encodeURIComponent(topic.slug)}`
     : undefined
   const hasBrief = contentNodes(article.brief).length > 0
-  const headings = articleHeadings(contentNodes(article.content))
+  const followups = article.postFollowups ?? []
+  const headings = [
+    ...articleHeadings(contentNodes(article.content)),
+    ...(followups.length ? [FOLLOWUPS_HEADING] : []),
+  ]
 
   return (
     <article
@@ -51,7 +64,15 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
       style={getArticleThemeStyle(theme)}
       className={styles.page}
     >
-      <SiteArticleTheme theme={theme} />
+      <SiteArticleTheme
+        theme={
+          article.heroType !== HeroType.EMBEDDED &&
+          article.heroSize === 'full' &&
+          articleImageUrl(article.heroImage)
+            ? 'transparent'
+            : theme
+        }
+      />
       {headings.length > 0 && (
         <TableOfContents headings={headings} theme={theme} />
       )}
@@ -89,8 +110,11 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
               <ArticleDivider brief className={styles.divider} />
             </>
           )}
-          <div className={styles.prose} id="article-content">
-            <Lexical value={article.content} headingAnchors />
+          <div className={styles.content} id="article-content">
+            <div className={styles.prose}>
+              <Lexical value={article.content} headingAnchors />
+            </div>
+            <Followups followups={followups} theme={theme} />
           </div>
           <aside className={styles.metadataBottom} aria-label="文末文章資訊">
             <SidebarMetadata article={article} />

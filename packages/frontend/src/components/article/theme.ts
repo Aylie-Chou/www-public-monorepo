@@ -15,6 +15,7 @@ const normal = {
   tertiary: '#808080',
   meta: '#9c9c9c',
   link: '#9f7544',
+  'timeline-dot': '#9f7544',
   quote: '#666666',
   'card-date': '#808080',
   gold: '#c09662',
@@ -40,7 +41,8 @@ const normal = {
   'aside-toolbar-hover': '#404040',
   'social-surface': '#ffffff',
   'toc-panel': '#ffffff',
-  'toc-tab-label': '#808080',
+  'toc-text': '#666666',
+  'toc-tab-label': '#404040',
   'icon-filter': 'none',
 }
 const photography: typeof normal = {
@@ -51,6 +53,7 @@ const photography: typeof normal = {
   emphasis: '#ffffff',
   secondary: '#cdcdcd',
   link: '#c09662',
+  'timeline-dot': '#c09662',
   quote: '#9c9c9c',
   'card-date': '#9c9c9c',
   divider: '#9c9c9c',
@@ -69,6 +72,7 @@ const photography: typeof normal = {
   'aside-toolbar-hover': '#e3be98',
   'social-surface': '#24364b',
   'toc-panel': '#24364b',
+  'toc-text': '#9c9c9c',
   'toc-tab-label': '#cdcdcd',
   'icon-filter': 'brightness(0) invert(0.945)',
 }

@@ -6,7 +6,7 @@ import { ArticleToolIcon } from '@/components/article/toolbar/control-item'
 
 const services = ['facebook', 'line', 'twitter'] as const
 type Service = (typeof services)[number]
-const serviceLabels = { facebook: 'Facebook', line: 'LINE', twitter: 'Twitter' }
+const serviceLabels = { facebook: 'Facebook', line: 'LINE', twitter: 'X' }
 const facebookAppId = '962589903815787'
 
 export default function ShareBy({
@@ -72,7 +72,7 @@ export default function ShareBy({
     const destinations: Record<Service, string> = {
       facebook: `https://www.facebook.com/dialog/feed?display=page&app_id=${facebookAppId}&link=${url}&redirect_uri=${encodeURIComponent('https://www.facebook.com/')}`,
       line: `https://social-plugins.line.me/lineit/share?url=${url}`,
-      twitter: `https://twitter.com/intent/tweet?url=${url}&text=${encodeURIComponent(`${document.title || title} #報導者`)}`,
+      twitter: `https://x.com/intent/tweet?url=${url}&text=${encodeURIComponent(`${document.title || title} #報導者`)}`,
     }
     window.open(destinations[service], '_blank', 'noopener,noreferrer')
     close()

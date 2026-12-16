@@ -22,6 +22,13 @@ export type RelatedArticle = {
   ogImage?: ArticlePhoto
 }
 
+export type ArticleFollowup = {
+  id: string
+  title: string
+  publishedDate?: string | null
+  content?: unknown
+}
+
 export type ArticleDetail = RelatedArticle & {
   theme?: Theme
   heroType?: HeroType
@@ -47,4 +54,5 @@ export type ArticleDetail = RelatedArticle & {
   }[]
   relatedTopics: { slug: string; title: string }[]
   relatedPosts: RelatedArticle[]
+  postFollowups?: ArticleFollowup[]
 }
