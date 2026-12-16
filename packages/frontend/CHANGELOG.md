@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.57](https://github.com/twreporter/www-public-monorepo/compare/www-frontend@0.1.0-beta.56...www-frontend@0.1.0-beta.57) (2026-12-16)
+
+
+### Bug Fixes
+
+* **frontend:** add post followups components ([6a44b86](https://github.com/twreporter/www-public-monorepo/commit/6a44b86752d779c716aedb3dfe5eccf3cb7f748c))
+* **frontend:** update hero image style ([7b0c7f9](https://github.com/twreporter/www-public-monorepo/commit/7b0c7f911e681fac9426df787107028cdca5dec6))
+* **frontend:** update toc style ([385e22e](https://github.com/twreporter/www-public-monorepo/commit/385e22e8b7efdb6ab013c3759134c0cac619b10c))
+* **frontend:** update twitter url to x ([76c0f4b](https://github.com/twreporter/www-public-monorepo/commit/76c0f4b2a2b6f4328029f464fbe99f7be0c90e99))
+
+
+
+
+
 # [0.1.0-beta.56](https://github.com/twreporter/www-public-monorepo/compare/www-frontend@0.1.0-beta.55...www-frontend@0.1.0-beta.56) (2026-12-14)
 
 

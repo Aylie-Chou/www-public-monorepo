@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.58](https://github.com/twreporter/www-public-monorepo/compare/www-cms@0.1.0-beta.57...www-cms@0.1.0-beta.58) (2026-12-16)
+
+
+### Bug Fixes
+
+* address review comments ([d22a15c](https://github.com/twreporter/www-public-monorepo/commit/d22a15cc73e646bd31abbe0651175eb2ccd14382))
+* **cms:** set custom style for each wysiwyg editor ([c395946](https://github.com/twreporter/www-public-monorepo/commit/c395946dedbbccf834751a5315860ae479e06ae1))
+* **cms:** update each wysiwyg editor style ([15ad1c6](https://github.com/twreporter/www-public-monorepo/commit/15ad1c6d5c1550ed07c6dc10348c74a446a2c2f6))
+* **cms:** update editor link style ([3c6f410](https://github.com/twreporter/www-public-monorepo/commit/3c6f410c2f54df7b12b954028137b0261c14d6d5))
+
+
+
+
+
 # [0.1.0-beta.57](https://github.com/twreporter/www-public-monorepo/compare/www-cms@0.1.0-beta.56...www-cms@0.1.0-beta.57) (2026-12-14)
 
 
