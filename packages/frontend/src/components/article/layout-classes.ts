@@ -35,9 +35,9 @@ export const articleLayout = {
   metadataBottom: clsx(readingColumn, 'py-5 desktop:hidden'),
   brief: clsx(
     readingColumn,
-    'flex flex-col gap-5 font-title text-[length:var(--article-brief-font-size)] font-bold leading-[1.7] text-justify text-[var(--article-secondary)] [overflow-wrap:anywhere] tablet:px-8',
+    'flex flex-col gap-5 font-title text-[length:var(--article-brief-font-size)] font-bold leading-[1.7] text-justify text-[var(--article-brief)] [overflow-wrap:anywhere] tablet:px-8',
     richTextStyles,
-    '[--article-annotation-icon-size:18px] [&_.article-annotation-content]:bg-[var(--article-box-surface)] [&_.article-annotation-content]:text-[var(--article-box-text)] [&_.article-annotation-content]:[--article-inline-link-underline:var(--article-underline-box-text)] [&_.article-annotation-content_summary]:text-[var(--article-annotation-box)] [&_.article-annotation-content_summary]:font-normal [--article-inline-link-underline:var(--article-underline-secondary)] [&_summary]:text-[var(--article-annotation-brief)] [&_summary]:no-underline'
+    '[--article-annotation-icon-size:18px] [&_.article-annotation-content]:bg-[var(--article-box-surface)] [&_.article-annotation-content]:text-[var(--article-box-text)] [&_.article-annotation-content]:[--article-inline-link-underline:var(--article-underline-box-text)] [&_.article-annotation-content_summary]:text-[var(--article-annotation-box)] [&_.article-annotation-content_summary]:font-normal [--article-inline-link-underline:var(--article-underline-brief)] [&_summary]:text-[var(--article-annotation-brief)] [&_summary]:no-underline'
   ),
   divider: readingColumn,
   prose: clsx(
@@ -59,9 +59,11 @@ export const articleLayout = {
     '[&_:is(.article-infobox,.article-annotation-content)]:bg-[var(--article-box-surface)] [&_:is(.article-infobox,.article-annotation-content)]:text-[var(--article-box-text)] [&_.article-infobox]:border-[var(--article-box-border)]',
     '[&_:is(.article-infobox,.article-annotation-content)_:is(h2,h3,h4)]:text-[var(--article-box-strong)] [&_:is(.article-infobox,.article-annotation-content)_summary]:text-[var(--article-annotation-box)] [&_:is(.article-infobox,.article-annotation-content)]:[--article-inline-link-underline:var(--article-underline-box-text)]',
     '[&_.article-infobox_:is(h2,h3)]:m-0 [&_.article-infobox_:is(h2,h3)]:p-0 [&_.article-infobox_:is(h2,h3)]:font-bold [&_.article-infobox_:is(h2,h3)]:leading-[1.5] [&_.article-infobox_h2]:text-[22px] [&_.article-infobox_h3]:text-lg desktop:[&_.article-infobox_h2]:text-[28px] desktop:[&_.article-infobox_h3]:text-[22px]',
-    '[&_.article-infobox_strong]:text-[var(--article-box-strong)] [&_.article-infobox_u]:decoration-[var(--article-box-highlight)] [&_.article-infobox_:is(ul,ol)]:my-0 [&_.article-infobox_:is(ul,ol)]:ml-[18px] [&_.article-infobox_:is(ul,ol)]:flex [&_.article-infobox_:is(ul,ol)]:flex-col [&_.article-infobox_:is(ul,ol)]:gap-2.5 [&_.article-infobox_:is(ul,ol)]:pl-[18px] [&_.article-infobox_li]:ml-6',
+    '[&_.article-infobox_strong]:text-inherit [&_.article-infobox_u]:decoration-[var(--article-box-highlight)] [&_.article-infobox_:is(ul,ol)]:my-0 [&_.article-infobox_:is(ul,ol)]:ml-0 [&_.article-infobox_:is(ul,ol)]:flex [&_.article-infobox_:is(ul,ol)]:flex-col [&_.article-infobox_:is(ul,ol)]:gap-0 [&_.article-infobox_:is(ul,ol)]:pl-4 [&_.article-infobox_li]:ml-0',
     '[&_img]:block [&_img]:max-w-full [&_iframe]:block [&_iframe]:max-w-full',
     '[&_:is(.article-image,.article-slideshow,.article-embed)]:py-5',
+    // Consecutive default/small images keep padding only around the group.
+    '[&_.article-image:not(.right):has(+.article-image:not(.right))]:pb-0 [&_.article-image:not(.right)+.article-image:not(.right)]:pt-0',
     'tablet:[:is(&,&>.article-image-flow)>:is(.article-image,.article-slideshow,.article-embed)]:col-span-full tablet:[:is(&,&>.article-image-flow)>:is(.article-image,.article-slideshow,.article-embed)]:max-w-none tablet:[:is(&,&>.article-image-flow)>:is(.article-image,.article-slideshow,.article-embed)]:px-0',
     '[&_.article-slideshow>img]:w-full [&_:is(.article-image,.article-slideshow)>img]:h-auto',
     // The reading grid starts at page column 4 on desktop: page columns 8–12

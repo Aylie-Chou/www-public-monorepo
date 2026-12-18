@@ -9,6 +9,7 @@ export const articleThemeCss = css`
     --article-primary: #404040;
     --article-emphasis: #000000;
     --article-secondary: #808080;
+    --article-brief: #808080;
     --article-link: #9f7544;
     --article-quote-color: #666666;
     --article-divider: #cdcdcd;
@@ -27,6 +28,7 @@ export const articleThemeCss = css`
     --article-primary: #cdcdcd;
     --article-emphasis: #ffffff;
     --article-secondary: #cdcdcd;
+    --article-brief: #9c9c9c;
     --article-link: #c09662;
     --article-quote-color: #9c9c9c;
     --article-divider: #bbbbbb;
@@ -123,7 +125,15 @@ export const articleThemeCss = css`
     }
   }
 
-  &&&[data-article-theme][data-article-field='brief'] .Annotation__text {
-    color: var(--article-annotation-brief);
+  &&&[data-article-theme][data-article-field='brief'] {
+    .lexical-content-editable {
+      --twreporter-lexical-color-text: var(--article-brief);
+      color: var(--article-brief);
+      .TwreporterTheme__textBold { color: inherit; }
+    }
+    .Annotation__text {
+      color: var(--article-annotation-brief);
+      font-weight: 700;
+    }
   }
 `

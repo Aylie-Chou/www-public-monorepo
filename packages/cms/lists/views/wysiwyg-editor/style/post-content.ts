@@ -267,6 +267,59 @@ export const PostContentStyleWrapper = styled.div`
         --article-infobox-h3: 22px;
         column-gap: 32px;
         padding-bottom: 96px;
+        /* Grid items cannot wrap around floats. Keep the same nine-column
+           reading area in normal flow, without adding nodes to editor state. */
+        display: flow-root;
+        padding-left: calc(var(--article-gutter) + (100cqw - 2 * var(--article-gutter) + 32px) / 4);
+        > * {
+          width: calc((100% * 6 - 96px) / 9);
+          margin-bottom: 40px;
+          clear: both;
+        }
+        > .TwreporterTheme__paragraph { clear: none; margin-bottom: 40px; }
+        > :last-child { margin-bottom: 0; }
+        > .TwreporterTheme__image,
+        > .TwreporterTheme__slideshow { width: 100%; }
+        > .EmbeddedCode__content.fullscreen {
+          width: 100cqw;
+          margin-left: calc(-1 * (var(--article-gutter) + (100cqw - 2 * var(--article-gutter) + 32px) / 4));
+          margin-right: calc(-1 * var(--article-gutter));
+        }
+        > .TwreporterTheme__image.right {
+          float: right;
+          width: calc((100% * 5 - 128px) / 9);
+          margin: 0 0 0 32px;
+          padding-top: 0;
+          padding-bottom: 32px;
+        }
+        > .TwreporterTheme__image:not(.right):has(+ .TwreporterTheme__image:not(.right)) {
+          margin-bottom: 0;
+          padding-bottom: 0;
+        }
+        > .TwreporterTheme__image:not(.right) + .TwreporterTheme__image:not(.right) {
+          padding-top: 0;
+        }
+        > .TwreporterTheme__image:not(.small):has(+ .TwreporterTheme__paragraph) {
+          figure { position: relative; }
+          .Image__caption {
+            position: absolute;
+            grid-column: auto;
+            top: 100%;
+            right: 0;
+            width: calc((100% - 64px) / 3);
+          }
+          &.right .Image__caption { width: calc((100% * 3 - 64px) / 5); }
+        }
+        > .TwreporterTheme__slideshow:has(+ .TwreporterTheme__paragraph) {
+          .SlideShow__container { position: relative; }
+          .SlideShow__body {
+            position: absolute;
+            grid-column: auto;
+            top: 100%;
+            right: 0;
+            width: calc((100% - 64px) / 3);
+          }
+        }
         .TwreporterTheme__image {
           figure { grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: 32px; }
           .Image__image { width: 100%; transform: none; }

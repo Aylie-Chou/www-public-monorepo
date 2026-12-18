@@ -163,7 +163,7 @@ export default function Hero({ article, className }: HeroProps) {
               )}
             </div>
             {article.heroCaption && (
-              <figcaption className="break-words font-default text-sm leading-normal text-[var(--article-secondary)] desktop:text-base">
+              <figcaption className="break-words font-default text-sm leading-normal text-[var(--article-hero-caption)] desktop:text-base">
                 {article.heroCaption}
               </figcaption>
             )}

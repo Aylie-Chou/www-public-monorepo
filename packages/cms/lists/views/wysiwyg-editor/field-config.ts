@@ -1,6 +1,7 @@
 import type { ComponentType, PropsWithChildren } from 'react'
 import type { EditorConfig } from '@twreporter/lexical-editor/core'
 import { StyleWrapper } from './style'
+import { PostBriefStyleWrapper } from './style/post-brief'
 import { PostContentStyleWrapper } from './style/post-content'
 import { HeroEmbeddedStyleWrapper } from './style/hero-embedded'
 import { AuthorBioStyleWrapper } from './style/author-bio'
@@ -35,7 +36,7 @@ export const fieldConfigs = {
     },
   },
   'Post.brief': {
-    ContentStyle: StyleWrapper,
+    ContentStyle: PostBriefStyleWrapper,
     mode: 'rich-text',
     features: {
       image: false,

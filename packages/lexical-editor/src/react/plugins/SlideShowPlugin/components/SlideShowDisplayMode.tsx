@@ -101,16 +101,12 @@ const SlideShowDisplayMode: FC<SlideShowDisplayModeProps> = ({
         </figure>
         {hasMultipleSlides ? (
           <div className="SlideShow__peek" aria-hidden="true">
-            <img
-              src={nextSlide.url}
-              alt=""
-              className="SlideShow__peek_image"
-            />
+            <img src={nextSlide.url} alt="" className="SlideShow__peek_image" />
           </div>
         ) : null}
         {editable ? (
           <div className="SlideShow__edit_image">
-            <button type="button" aria-label="Edit slideshow">
+            <button type="button" aria-label="Edit slideshow" onClick={onEdit}>
               <i className="image-edit" />
             </button>
           </div>
