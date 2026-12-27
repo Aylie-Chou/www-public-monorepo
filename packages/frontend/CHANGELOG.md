@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.60](https://github.com/twreporter/www-public-monorepo/compare/www-frontend@0.1.0-beta.59...www-frontend@0.1.0-beta.60) (2026-12-27)
+
+
+### Bug Fixes
+
+* address review comments ([1b0fd0e](https://github.com/twreporter/www-public-monorepo/commit/1b0fd0e275a050844b6b24a41419b8b24285be18))
+* **frontend:** filter out unpublished followups ([7b2adf8](https://github.com/twreporter/www-public-monorepo/commit/7b2adf86676d9e88ed2a4d7ab25c877855316df4))
+* upgrade next.js to 16.5.3 ([816ae33](https://github.com/twreporter/www-public-monorepo/commit/816ae33fb60da4da40e17615a3bb4bb724a6565a))
+
+
+
+
+
 # [0.1.0-beta.59](https://github.com/twreporter/www-public-monorepo/compare/www-frontend@0.1.0-beta.58...www-frontend@0.1.0-beta.59) (2026-12-22)
 
 

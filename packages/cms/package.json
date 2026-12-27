@@ -1,6 +1,6 @@
 {
   "name": "www-cms",
-  "version": "0.1.0-beta.60",
+  "version": "0.1.0-beta.61",
   "private": true,
   "packageManager": "yarn@4.6.0",
   "scripts": {
