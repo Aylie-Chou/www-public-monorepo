@@ -63,7 +63,15 @@ test(
       subcategories: [],
       relatedTopics: [],
       relatedPosts: [],
-      postFollowups: [],
+      postFollowups: [
+        {
+          id: 'published',
+          title: 'Published followup',
+          publishedDate: '2026-01-02T00:00:00Z',
+        },
+        { id: 'draft', title: 'Private draft followup', publishedDate: null },
+        { id: 'missing-date', title: 'Private undated followup' },
+      ],
     }
     const cms = createServer(async (req, res) => {
       let body = ''
@@ -186,7 +194,12 @@ test(
       const first = await get(`/api/articles/${article.slug}`)
       assert.equal(first.status, 200)
       assert.equal(first.headers.get('cache-control'), 'private, max-age=7200')
-      assert.equal((await first.json()).title, article.title)
+      const firstArticle = await first.json()
+      assert.equal(firstArticle.title, article.title)
+      assert.deepEqual(
+        firstArticle.postFollowups.map(({ id }) => id),
+        ['published']
+      )
       await (await get(`/api/articles/${article.slug}`)).json()
       assert.equal(articleReads, 1, 'repeated API requests use the cache')
       const html = await (await get(`/a/${article.slug}`)).text()
@@ -194,6 +207,9 @@ test(
         html.includes(article.title),
         'article renders from cached data'
       )
+      assert.ok(html.includes('Published followup'))
+      assert.ok(!html.includes('Private draft followup'))
+      assert.ok(!html.includes('Private undated followup'))
       assert.ok(html.includes('og:title'), 'article metadata renders')
       assert.ok(html.includes('smoke.jpg'), 'fullscreen hero renders')
       assert.equal(
@@ -225,7 +241,7 @@ test(
       await (await get('/categories/test')).text()
       assert.equal(categoryReads, reads, 'listings are cached')
       article.title = 'Updated by followup webhook'
-      article.postFollowups = [{ id: 'followup', title: 'New followup' }]
+      article.postFollowups[1].publishedDate = '2026-01-03T00:00:00Z'
       assert.equal((await purge('wrong-secret')).status, 401)
       assert.equal(
         (await (await get(`/api/articles/${article.slug}`)).json()).title,
@@ -234,10 +250,32 @@ test(
       assert.equal((await purge()).status, 200)
       const updated = await (await get(`/api/articles/${article.slug}`)).json()
       assert.equal(updated.title, article.title)
-      assert.equal(updated.postFollowups[0].title, 'New followup')
+      assert.deepEqual(
+        updated.postFollowups.map(({ id }) => id),
+        ['published', 'draft']
+      )
+      const publishedHtml = await (await get(`/a/${article.slug}`)).text()
+      assert.ok(
+        publishedHtml.includes('Private draft followup'),
+        'publishing exposes the followup after invalidation'
+      )
       assert.equal(articleReads, 2, 'webhook immediately refreshes data')
       await (await get('/categories/test')).text()
       assert.equal(categoryReads, reads + 1, 'webhook expires listings too')
+      article.postFollowups[1].publishedDate = null
+      assert.equal((await purge()).status, 200)
+      const unpublishedFollowup = await (
+        await get(`/api/articles/${article.slug}`)
+      ).json()
+      assert.deepEqual(
+        unpublishedFollowup.postFollowups.map(({ id }) => id),
+        ['published']
+      )
+      const unpublishedHtml = await (await get(`/a/${article.slug}`)).text()
+      assert.ok(
+        !unpublishedHtml.includes('Private draft followup'),
+        'unpublishing removes the followup after invalidation'
+      )
       published = false
       assert.equal((await purge()).status, 200)
       const missing = await get(`/api/articles/${article.slug}`)

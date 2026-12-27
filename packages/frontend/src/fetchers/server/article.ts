@@ -32,7 +32,10 @@ export async function fetchArticle(
         heroEmbedded brief content authorsJSON relatedPostsOrderJson
         heroImage { name imageFile { url } }
         ogImage { name imageFile { url } }
-        postFollowups(orderBy: [{ publishedDate: asc }, { id: asc }]) {
+        postFollowups(
+          where: { publishedDate: { not: { equals: null } } }
+          orderBy: [{ publishedDate: asc }, { id: asc }]
+        ) {
           id title publishedDate content
         }
         authors { id name slug }
@@ -72,6 +75,11 @@ export async function fetchArticle(
   )
   return {
     ...article,
+    // Null CMS fields are normalized to undefined by keystoneFetch. Keep both
+    // forms of unpublished followups out of the cached/public result.
+    postFollowups: (article.postFollowups ?? []).filter(
+      (followup) => followup.publishedDate != null
+    ),
     relatedTopics: relatedTopics
       .filter((topic) => topic.state === 'published')
       .map(({ title, slug }) => ({ title, slug })),
