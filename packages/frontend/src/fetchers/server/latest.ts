@@ -1,3 +1,5 @@
+import { cacheLife, cacheTag } from 'next/cache'
+import { CONTENT_LIST_CACHE_TAG } from '@/constants/cache'
 import { keystoneFetch } from '@/app/api/graphql/keystone'
 
 export type LatestTab = {
@@ -15,6 +17,9 @@ type LatestFromRes = {
 }
 
 export const fetchLatestTabs = async (): Promise<LatestTab[]> => {
+  'use cache'
+  cacheTag(CONTENT_LIST_CACHE_TAG)
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 })
   const query = `
     query Latests($orderBy: [LatestOrderByInput!]!) {
       latests(orderBy: $orderBy) {

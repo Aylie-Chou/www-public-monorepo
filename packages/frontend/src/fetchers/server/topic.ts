@@ -1,8 +1,13 @@
+import { cacheLife, cacheTag } from 'next/cache'
+import { CONTENT_LIST_CACHE_TAG } from '@/constants/cache'
 import { keystoneFetch } from '@/app/api/graphql/keystone'
 import { TOPICS_PER_PAGE } from '@/constants'
 import type { TopicData } from '@/types/topic'
 
 export const fetchTopics = async (page: number = 1): Promise<TopicData[]> => {
+  'use cache'
+  cacheTag(CONTENT_LIST_CACHE_TAG)
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 })
   const query = `
     query Topics($where: TopicWhereInput!, $orderBy: [TopicOrderByInput!]!, $take: Int, $skip: Int!) {
       topics(where: $where, orderBy: $orderBy, take: $take, skip: $skip) {
@@ -15,7 +20,7 @@ export const fetchTopics = async (page: number = 1): Promise<TopicData[]> => {
             url
           }
         }
-        posts {
+        posts(where: { state: { equals: "published" } }) {
           slug
           title
           heroImage {
@@ -57,6 +62,9 @@ export const fetchTopics = async (page: number = 1): Promise<TopicData[]> => {
 }
 
 export const fetchTopicsCount = async (): Promise<number> => {
+  'use cache'
+  cacheTag(CONTENT_LIST_CACHE_TAG)
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 })
   const query = `
     query TopicsCount($where: TopicWhereInput!) {
       topicsCount(where: $where)

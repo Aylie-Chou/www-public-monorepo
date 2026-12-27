@@ -1,5 +1,3 @@
-export const dynamic = 'force-dynamic'
-
 // components
 import { Topics } from '@/components/topics'
 // fetchers
@@ -16,8 +14,8 @@ export default async function Page({
 }: {
   searchParams: Promise<{ page?: string }>
 }) {
+  const { page } = await searchParams
   try {
-    const { page } = await searchParams
     const topicsCount = await fetchTopicsCount()
     const totalPages = Math.ceil(topicsCount / TOPICS_PER_PAGE)
     const pageNumber = pageParamParser(page, totalPages)

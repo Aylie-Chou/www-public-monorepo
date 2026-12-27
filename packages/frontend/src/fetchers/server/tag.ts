@@ -1,3 +1,5 @@
+import { cacheLife, cacheTag } from 'next/cache'
+import { CONTENT_LIST_CACHE_TAG } from '@/constants/cache'
 import { keystoneFetch } from '@/app/api/graphql/keystone'
 // type
 import type { ArticleMeta } from '@/types/article'
@@ -28,6 +30,9 @@ type FetchTagParams = {
 export const fetchTagWithFirstPagePost = async ({
   slug,
 }: FetchTagParams): Promise<TagData> => {
+  'use cache'
+  cacheTag(CONTENT_LIST_CACHE_TAG)
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 })
   const query = `
     query Tag($where: TagWhereUniqueInput!, $take: Int, $skip: Int!, $orderBy: [PostOrderByInput!]!, $postsWhere2: PostWhereInput!) {
       tag(where: $where) {

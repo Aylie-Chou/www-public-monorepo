@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto'
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { type NextRequest, NextResponse } from 'next/server'
-import { articleCacheTag } from '@/constants/cache'
+import { articleCacheTag, CONTENT_LIST_CACHE_TAG } from '@/constants/cache'
 import { INTERNAL_ROUTES } from '@/constants/routes'
 import logger from '@/utils/logger'
 import {
@@ -50,10 +50,10 @@ export async function POST(request: NextRequest) {
     )
   }
 
+  revalidateTag(CONTENT_LIST_CACHE_TAG, { expire: 0 })
   for (const slug of slugs) {
-    // The tag drops the cached Keystone response; the path drops the rendered
-    // page, which the route caches separately under its own `revalidate`.
-    revalidateTag(articleCacheTag(slug))
+    // Webhooks must expire immediately, including when an article is unpublished.
+    revalidateTag(articleCacheTag(slug), { expire: 0 })
     revalidatePath(`${INTERNAL_ROUTES.article}/${slug}`)
   }
   logger.info({ slugs }, 'revalidated articles')

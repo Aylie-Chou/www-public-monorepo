@@ -9,3 +9,6 @@ export const ARTICLE_CACHE_TAG = 'published-article'
  * `revalidateTag(articleCacheTag(slug))` instead of waiting out the two hours.
  */
 export const articleCacheTag = (slug: string) => `${ARTICLE_CACHE_TAG}:${slug}`
+
+/** Cached public listings containing article metadata. */
+export const CONTENT_LIST_CACHE_TAG = 'content-lists'

@@ -137,3 +137,122 @@ test('a frontend that errors or refuses does not throw into the mutation', async
     globalThis.fetch = realFetch
   }
 })
+
+await writeFile(
+  path.join(dir, 'revalidate-followups.mjs'),
+  transpile(path.join(here, '../lists/utils/revalidate-followups.ts')).replace(
+    "'./revalidate'",
+    "'./revalidate.mjs'"
+  )
+)
+const { followupRevalidationHooks: hooks } = await import(
+  pathToFileURL(path.join(dir, 'revalidate-followups.mjs')).href
+)
+
+test('followup mutations purge old and new relationships only after saving', async () => {
+  const realFetch = globalThis.fetch
+  /** @type {string[][]} */
+  const requests = []
+  globalThis.fetch = async (_url, init) => {
+    requests.push(JSON.parse(String(init?.body)).slugs)
+    return new Response('{}')
+  }
+  /** @type {{ slug: string }[]} */
+  let posts = []
+  const context = {
+    sudo: () => ({
+      query: {
+        Post: {
+          findMany: async (/** @type {any} */ args) => {
+            assert.deepEqual(args.where.state, { equals: 'published' })
+            assert.equal(args.query, 'slug')
+            return posts
+          },
+        },
+      },
+    }),
+  }
+  try {
+    // Create: the relationships exist only after the write.
+    posts = [{ slug: 'new' }]
+    await hooks.beforeOperation({ context })
+    assert.deepEqual([...requests], [])
+    await hooks.afterOperation({ context, item: { id: '1' } })
+    assert.deepEqual(requests.pop(), ['new'])
+
+    // Reassign: invalidate removed relationships as well as new ones.
+    const old = { id: '1' }
+    posts = [{ slug: 'old' }, { slug: 'shared' }]
+    await hooks.beforeOperation({ context, item: old })
+    assert.deepEqual([...requests], [])
+    posts = [{ slug: 'shared' }, { slug: 'new' }]
+    await hooks.afterOperation({
+      context,
+      originalItem: old,
+      item: { id: '1' },
+    })
+    assert.deepEqual(requests.pop(), ['old', 'shared', 'new'])
+
+    // Delete: the database cannot return the former relationships anymore.
+    posts = [{ slug: 'deleted' }]
+    await hooks.beforeOperation({ context, item: old })
+    posts = []
+    await hooks.afterOperation({ context, originalItem: old })
+    assert.deepEqual(requests.pop(), ['deleted'])
+
+    // Concurrent operations on the same ID retain independent snapshots.
+    const other = { id: '1' }
+    posts = [{ slug: 'first' }]
+    await hooks.beforeOperation({ context, item: old })
+    posts = [{ slug: 'second' }]
+    await hooks.beforeOperation({ context, item: other })
+    await hooks.afterOperation({ context, originalItem: old })
+    await hooks.afterOperation({ context, originalItem: other })
+    assert.deepEqual(requests.splice(0), [['first'], ['second']])
+
+    // More than 100 relationships must not be rejected by the endpoint.
+    posts = Array.from({ length: 101 }, (_, i) => ({ slug: `story-${i}` }))
+    await hooks.afterOperation({ context, item: { id: '2' } })
+    assert.deepEqual(
+      requests.map((batch) => batch.length),
+      [100, 1]
+    )
+  } finally {
+    globalThis.fetch = realFetch
+  }
+})
+
+test('followup lookup failures do not fail saves or lose captured slugs', async () => {
+  const realFetch = globalThis.fetch
+  /** @type {string[][]} */
+  const requests = []
+  globalThis.fetch = async (_url, init) => {
+    requests.push(JSON.parse(String(init?.body)).slugs)
+    return new Response('{}')
+  }
+  let fail = false
+  const context = {
+    sudo: () => ({
+      query: {
+        Post: {
+          findMany: async () => {
+            if (fail) throw new Error('lookup unavailable')
+            return [{ slug: 'captured' }]
+          },
+        },
+      },
+    }),
+  }
+  const item = { id: '1' }
+  try {
+    await hooks.beforeOperation({ context, item })
+    fail = true
+    await assert.doesNotReject(() =>
+      hooks.afterOperation({ context, originalItem: item, item })
+    )
+    assert.deepEqual(requests, [['captured']])
+    await assert.doesNotReject(() => hooks.beforeOperation({ context, item }))
+  } finally {
+    globalThis.fetch = realFetch
+  }
+})

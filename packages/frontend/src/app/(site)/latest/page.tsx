@@ -1,5 +1,4 @@
-export const dynamic = 'force-dynamic'
-
+import { connection } from 'next/server'
 // components
 import { Latest } from '@/components/latest'
 // fetchers
@@ -8,6 +7,8 @@ import { fetchLatestTabs } from '@/fetchers/server/latest'
 import logger from '@/utils/logger'
 
 export default async function Page() {
+  // Resolve cached CMS data at request time so builds need no CMS credentials.
+  await connection()
   try {
     const tabs = await fetchLatestTabs()
     return <Latest tabs={tabs} />

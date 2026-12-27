@@ -6,15 +6,6 @@ import ArticlePage from '@/components/article'
 import { INTERNAL_ROUTES } from '@/constants/routes'
 import { articleImageUrl } from '@/components/article/lexical/data'
 
-// Articles change infrequently; regenerate on demand after two hours.
-// Next only accepts a literal here, so keep it in step with
-// ARTICLE_REVALIDATE_SECONDS in @/constants/cache.
-export const revalidate = 7200
-
-export function generateStaticParams() {
-  return []
-}
-
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

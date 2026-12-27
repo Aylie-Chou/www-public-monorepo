@@ -7,8 +7,10 @@ import {
   RoleEnum,
 } from './utils/access-control-list'
 import { CREATED_AT, UPDATED_AT } from './utils/common-field'
+import { followupRevalidationHooks } from './utils/revalidate-followups'
 
 const listConfigurations = list({
+  hooks: followupRevalidationHooks,
   fieldDefaults: {
     ui: {
       itemView: {

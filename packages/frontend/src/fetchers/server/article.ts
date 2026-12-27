@@ -1,5 +1,4 @@
-import { cache } from 'react'
-import { unstable_cache } from 'next/cache'
+import { cacheLife, cacheTag } from 'next/cache'
 import { keystoneFetch } from '@/app/api/graphql/keystone'
 import {
   ARTICLE_CACHE_TAG,
@@ -15,9 +14,16 @@ type ArticleResponse = Omit<ArticleDetail, 'relatedTopics'> & {
 
 // Filter at the query boundary: the frontend service account can read drafts.
 // Cache only the published, filtered result, never the service-account token.
-async function fetchPublishedArticle(
+export async function fetchArticle(
   slug: string
 ): Promise<ArticleDetail | null> {
+  'use cache'
+  cacheTag(ARTICLE_CACHE_TAG, articleCacheTag(slug))
+  cacheLife({
+    stale: 300,
+    revalidate: ARTICLE_REVALIDATE_SECONDS,
+    expire: 86400,
+  })
   const query = `
     query Article($where: PostWhereInput!) {
       posts(where: $where, take: 1) {
@@ -26,7 +32,10 @@ async function fetchPublishedArticle(
         heroEmbedded brief content authorsJSON relatedPostsOrderJson
         heroImage { name imageFile { url } }
         ogImage { name imageFile { url } }
-        postFollowups(orderBy: [{ publishedDate: asc }, { id: asc }]) {
+        postFollowups(
+          where: { publishedDate: { not: { equals: null } } }
+          orderBy: [{ publishedDate: asc }, { id: asc }]
+        ) {
           id title publishedDate content
         }
         authors { id name slug }
@@ -66,26 +75,13 @@ async function fetchPublishedArticle(
   )
   return {
     ...article,
+    // Null CMS fields are normalized to undefined by keystoneFetch. Keep both
+    // forms of unpublished followups out of the cached/public result.
+    postFollowups: (article.postFollowups ?? []).filter(
+      (followup) => followup.publishedDate != null
+    ),
     relatedTopics: relatedTopics
       .filter((topic) => topic.state === 'published')
       .map(({ title, slug }) => ({ title, slug })),
   }
 }
-
-// `unstable_cache` is still the right primitive here on Next 15: the fetch data
-// cache only covers GET requests, and this is a POST whose headers carry a
-// rotating service-account cookie, so it would never get a stable cache key.
-// (`'use cache'` would replace this, but it needs the experimental
-// `cacheComponents` flag, so it is not an option on a stable release yet.)
-//
-// The wrapper is built per slug so the slug reaches both the cache key and the
-// tags; tags make on-demand invalidation possible from a CMS publish hook.
-const fetchCachedArticle = (slug: string) =>
-  unstable_cache(fetchPublishedArticle, [ARTICLE_CACHE_TAG, slug], {
-    revalidate: ARTICLE_REVALIDATE_SECONDS,
-    tags: [ARTICLE_CACHE_TAG, articleCacheTag(slug)],
-  })(slug)
-
-// `cache` dedupes within a single request: `generateMetadata` and the page both
-// ask for the same article, and the API route may ask again.
-export const fetchArticle = cache(fetchCachedArticle)

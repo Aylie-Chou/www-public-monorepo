@@ -1,4 +1,3 @@
-export const dynamicParams = true
 import { SWRConfig, unstable_serialize } from 'swr'
 // fetcher
 import { fetchCategoryWithFirstPagePost } from '@/fetchers/server/category'
