@@ -18,6 +18,7 @@ The repository is structured as a monorepo with the following packages:
 
 -   `packages/cms`: The KeystoneJS content management system.
 -   `packages/frontend`: The Next.js frontend application.
+-   `packages/image-resizer`: The Cloud Run service that resizes uploaded images.
 
 ## Prerequisites
 

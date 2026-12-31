@@ -1,0 +1,25 @@
+{
+  "name": "www-image-resizer",
+  "version": "0.1.0-beta.0",
+  "private": true,
+  "description": "Cloud Run service that resizes images uploaded to a GCS bucket",
+  "type": "module",
+  "main": "dist/index.js",
+  "packageManager": "yarn@4.6.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "type-check": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^7.16.0",
+    "express": "^5.2.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/express": "^5",
+    "@types/node": "^26",
+    "typescript": "^5.8.3"
+  }
+}
